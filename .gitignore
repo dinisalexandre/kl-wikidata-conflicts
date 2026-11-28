@@ -2,3 +2,10 @@ __pycache__/
 *.pyc
 .venv/
 .ipynb_checkpoints/
+
+.env
+*.egg-info/
+dist/
+build/
+.vscode/
+.DS_Store
