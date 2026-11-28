@@ -1,0 +1,9 @@
+id,university_qid,university,property,kg_current_value,kg_value_date_or_note,page_value,page_value_date,page_url,page_consulted_date,supporting_sentence,class,evidence_valid,link_correct,annotator,notes
+A001,Q273263,RWTH Aachen University,rector,Ulrich Rüdiger,since 2018-08-01,Ulrich Rüdiger,,,,,same,,,Dinis,Confirmed by Dinis; page URL and date missing
+A002,Q689400,TU Wien,rector,Jens Schneider,since 2023-10-01,Jens Schneider,,,,,same,,,Dinis,Confirmed by Dinis; page URL and date missing
+A003,Q310695,Technical University of Darmstadt,rector,Tanja Brühl,since 2019-10-01,Tanja Brühl,,,,,same,,,Dinis,Confirmed by Dinis; page URL and date missing. KG has the same statement twice
+A004,Q153012,University of Potsdam,rector,Oliver Günther,since 2012-01-01,Oliver Günther,,,,,same,,,Dinis,Confirmed by Dinis; page URL and date missing
+A005,Q54096,University of Cologne,rector,Joybrato Mukherjee,since 2023-01-01,Joybrato Mukherjee,,,,,same,,,Dinis,Confirmed by Dinis; 48 historical rectors in the KG but only one current
+A006,Q707272,University of Bamberg,rector,Kai Fischbach,since 2020-10-01,Kai Fischbach,,https://www.uni-bamberg.de/en/president/,2026-11-28,,same,,,Dinis,Confirmed on the official page. Date error in the KG: Ruppert ends 2000-10-01 (should be 2020). Does not change the class of the current rector
+A007,Q168426,University of Münster,rector,Johannes Wessels,no dates in KG,Susanne Menzel-Riedl,since 2026-10-01,https://www.uni-muenster.de/Rektorat/rektorin.html,,,outdated,,,Dinis,Wessels' term ended on 2026-09-30 (official source). Record the page access date: before 2026-10 it would say Wessels
+A008,Q154561,University of Jena,rector,no current rector (last: Walter Rosenthal until 2023-01-01),ended 2023-01-01 with no successor,Andreas Marx,,https://www.uni-jena.de/en/2410/president,2026-11-28,,new,,,Dinis,Confirmed on uni-jena.de (President of the Friedrich Schiller University). Page gives no start date

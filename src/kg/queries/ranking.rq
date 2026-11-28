@@ -1,0 +1,10 @@
+# Ranking (P1352), restricted to the 26 candidates. Method (P459): filter QS in Python (THE and ARWU also appear).
+SELECT ?uni ?uniLabel ?valor ?data ?metodoLabel WHERE {
+  VALUES ?uni { wd:Q273263 wd:Q689400 wd:Q310695 wd:Q153012 wd:Q54096 wd:Q707272 wd:Q168426 wd:Q154561 wd:Q161976 wd:Q151510 wd:Q1476364 wd:Q470487 wd:Q152171 wd:Q317032 wd:Q32120 wd:Q55044 wd:Q447354 wd:Q896116 wd:Q1550192 wd:Q622683 wd:Q674568 wd:Q689775 wd:Q574571 wd:Q154804 wd:Q700758 wd:Q690639 }
+  ?uni p:P1352 ?st .
+  ?st ps:P1352 ?valor .
+  OPTIONAL { ?st pq:P585 ?data . }
+  OPTIONAL { ?st pq:P459 ?metodo . }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}
+ORDER BY ?uniLabel DESC(?data)

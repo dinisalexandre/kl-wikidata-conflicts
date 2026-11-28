@@ -1,0 +1,27 @@
+﻿qid,name,site,kg_current_value,kg_start,reason,expected_class,has_qs_in_kg
+Q273263,RWTH Aachen University,https://www.rwth-aachen.de/,Ulrich Rüdiger,2018-08-01,verified,same,True
+Q689400,TU Wien,https://www.tuwien.at/,Jens Schneider,2023-10-01,verified,same,True
+Q310695,Technical University of Darmstadt,https://www.tu-darmstadt.de/index.en.jsp,Tanja Brühl,2019-10-01,verified (duplicate statement in KG),same,True
+Q153012,University of Potsdam,https://www.uni-potsdam.de/,Oliver Günther,2012-01-01,verified,same,True
+Q54096,University of Cologne,https://uni-koeln.de,Joybrato Mukherjee,2023-01-01,verified,same,True
+Q707272,University of Bamberg,https://www.uni-bamberg.de/,Kai Fischbach,2020-10-01,verified (date error in KG),same,False
+Q168426,University of Münster,https://www.uni-muenster.de/,Johannes Wessels,,verified (KG without dates),outdated,True
+Q154561,University of Jena,https://www.uni-jena.de/,(none),,verified (KG has no current rector),new,True
+Q161976,University of Würzburg,http://www.uni-wuerzburg.de/,Wilhelm Röntgen,,KG lists Wilhelm Röntgen as current rector (no end date) -> KG error,outdated/conflict,True
+Q151510,Heidelberg University,https://www.uni-heidelberg.de/,Frauke Melchior,2023-10-01,2 distinct current values (one is Marsilius of Inghen),outdated/conflict,True
+Q1476364,Paracelsus Medical University,http://www.pmu.ac.at,Annemarie Weissenbacher,2026-01-01,2 current values; a 2020 term without end date,outdated/conflict,False
+Q470487,Bucerius Law School,http://www.law-school.de/,Katharina Boele-Woelki,2015-10-01,2 current values; Kötz (2000) without end date,outdated/conflict,False
+Q152171,University of Bonn,https://www.uni-bonn.de,Michael Hoch,,KG has no start date,to check,True
+Q317032,University of Düsseldorf,https://www.hhu.de/,Anja Steinbeck,,KG has no start date,to check,False
+Q32120,Martin Luther University Halle-Wittenberg,https://www.uni-halle.de/,Claudia Becker,,KG has no start date,to check,True
+Q55044,LMU Munich,https://www.lmu.de/,(none),,"KG has only history, no current rector",new,True
+Q447354,Clausthal University of Technology,http://www.tu-clausthal.de/,(none),,"KG has only history, no current rector",new,False
+Q896116,Karlsruhe University of Arts and Design,https://hfg-karlsruhe.de/en/,(none),,"KG has only history, no current rector",new,False
+Q1550192,Konrad Wolf Film University of Babelsberg,http://www.filmuniversitaet.de/,(none),,"KG has only history, no current rector",new,False
+Q622683,University of Graz,https://www.uni-graz.at/de/,Peter Riedler,2022-01-01,"duplicate statement, has start date",probably same,False
+Q674568,Technical University of Leoben,http://www.unileoben.ac.at/,Peter Moser,2023-10-01,"duplicate statement, has start date",probably same,False
+Q689775,Graz University of Technology,https://www.tugraz.at/,Horst Bischof,2023-10-01,duplicate statement,probably same,True
+Q574571,University of Regensburg,https://www.uni-regensburg.de/,Udo Hebel,2013-04-01,duplicate statement,probably same,True
+Q154804,Leipzig University,https://www.uni-leipzig.de/,Eva Inés Obergfell,2022-04-01,duplicate statement,probably same,False
+Q700758,Saarland University,https://www.uni-saarland.de/,Ludger Santen,2024-04-01,3 current statements (duplicates),probably same,True
+Q690639,University of Klagenfurt,https://www.aau.at/,Ada Pellert,2024-12-01,current rector with start 2024-12,probably same,True

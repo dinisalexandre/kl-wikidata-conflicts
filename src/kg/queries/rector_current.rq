@@ -1,0 +1,15 @@
+# Rectors (P1075) of DE/AT universities, with start/end and rank. Returns ALL statements (history included):
+# needed for the single-value constraint and for detecting date errors (e.g. Bamberg). "Current" = no P582; filter in Python.
+# Starts from entities that HAVE rector statements and an official site (starting from class Q3918 missed subclasses).
+SELECT ?uni ?uniLabel ?site ?reitor ?reitorLabel ?inicio ?fim ?rank WHERE {
+  VALUES ?country { wd:Q183 wd:Q40 }          # Germany, Austria
+  ?uni wdt:P17 ?country ;
+       wdt:P856 ?site ;
+       p:P1075 ?st .
+  ?st ps:P1075 ?reitor ;
+      wikibase:rank ?rank .
+  OPTIONAL { ?st pq:P580 ?inicio . }
+  OPTIONAL { ?st pq:P582 ?fim . }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,de". }
+}
+ORDER BY ?uniLabel DESC(?inicio)
