@@ -16,11 +16,12 @@ CLASSES = ["same", "new", "conflict", "outdated"]
 # As listas definem os valores permitidos; um valor fora da lista dá erro (evita typos).
 FEATURES = {
     "property":         ["rector", "students", "qs_ranking"],
-    "value_comparison": ["same", "different", "missing_in_page"],
+    "value_comparison": ["same", "different"],
     "kg_has_current":   ["yes", "no"],
     "kg_has_dates":     ["yes", "no"],
     "duplicate_current": ["yes", "no"],            # ex.: Darmstadt (2 reitores atuais)
     "time_gap":         ["page_not_newer", "newer_le_1y", "newer_gt_1y", "unknown"],
+    "text_date_known":  ["yes", "no"],               # a data do valor aparece no texto?
     "evidence_valid":   ["yes", "no", "na"],        # "na" no prompt básico (sem frase)
     "link_reliable":    ["yes", "no"],
 }

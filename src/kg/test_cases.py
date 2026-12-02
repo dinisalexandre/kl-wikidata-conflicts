@@ -2,13 +2,15 @@
 import csv, re, sys
 from datetime import date
 from rules import KGState, Triple, features, classify_rules
+from pathlib import Path
+
 
 ACCESS = date(2026, 11, 28)   # PLACEHOLDER: use the real access date of each page
 def d(s):
     m = re.search(r"\d{4}-\d{2}-\d{2}", s or "")
     return date.fromisoformat(m.group()) if m else None
 
-path = sys.argv[1] if len(sys.argv) > 1 else "../../data/annotations/annotation_template.csv"
+path = Path(__file__).resolve().parents[2] / "data" / "annotations" / "annotation_template.csv"
 rows = list(csv.DictReader(open(path, encoding="utf-8-sig")))
 ok = 0
 for r in rows:
