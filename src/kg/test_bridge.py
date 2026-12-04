@@ -3,6 +3,7 @@ import csv, json, tempfile, subprocess, sys
 from pathlib import Path
 from datetime import date
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from kg_bridge import KGSnapshot, parse_date
 
 U = "http://www.wikidata.org/entity/"
