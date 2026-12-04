@@ -1,0 +1,12 @@
+﻿university_qid,university,page,property,normalized_value,basic_value,evidence_value,status
+Q273263,RWTH Aachen University,Q273263_lidx_1.txt,students,43055,43055,43055,both
+Q153012,University of Potsdam,Q153012_up-at-a-glance_rankings.txt,qs_ranking,500,500,,only_basic
+Q168426,University of Münster,Q168426_rektorat_index_shtml.txt,rector,susanne menzel-riedl,Susanne Menzel-Riedl,Susanne Menzel-Riedl,both
+Q154561,University of Jena,Q154561_2405_executive-board.txt,rector,andreas marx,Andreas Marx,Andreas Marx,both
+Q151510,Heidelberg University,Q151510_institutions_rectorate.txt,rector,frauke melchior,Frauke Melchior,Frauke Melchior,both
+Q151510,Heidelberg University,Q151510_university_facts-figures.txt,students,32178,32178,,only_basic
+Q151510,Heidelberg University,Q151510_research-profile_heidelberg-university-in-internat.txt,qs_ranking,86,86,,only_basic
+Q1476364,Paracelsus Medical University,Q1476364_university_presidents-office.txt,rector,annemarie weienbacher,Annemarie Weißenbacher,Annemarie Weißenbacher,both
+Q152171,University of Bonn,Q152171_rectorate_rector.txt,rector,michael hoch,,Michael Hoch,only_evidence
+Q55044,LMU Munich,Q55044_facts-and-figures_lmu-in-rankings.txt,qs_ranking,61,61,61,both
+Q55044,LMU Munich,Q55044_facts-and-figures_lmu-in-rankings.txt,rector,matthias h tschop,Matthias H. Tschöp,Matthias H. Tschöp,both

@@ -1,0 +1,15 @@
+CrowdSec Challenge
+Security Check
+Your browser is being verified
+Consulting the crowd...
+Powered by
+CrowdSec
+Why am I seeing this?
+Why am I seeing this?
+Close
+This page runs a brief security check to confirm you are not a bot.
+The verification is automatic and typically completes within a few seconds. No action is required on your part.
+Cookies must be enabled for this site: the result of the check is stored in one.
+This check is powered by
+CrowdSec
+, a collaborative cybersecurity platform.
