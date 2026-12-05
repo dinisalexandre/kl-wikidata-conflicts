@@ -1,24 +1,24 @@
 ﻿id,university_qid,property,value,text_date,page_date,page_url,sentence,prompt,kg_value,kg_start,B0,B2,property,value_comparison,kg_has_current,kg_has_dates,duplicate_current,time_gap,text_date_known,evidence_valid,link_reliable,label
-T001,Q1476364,rector,Annemarie Weißenbacher,,2026-12-04,https://www.pmu.ac.at/en/about-the-pmu/university/presidents-office,,basic,Annemarie Weissenbacher,2026-01-01,conflict,outdated,rector,different,yes,yes,yes,newer_le_1y,no,na,yes,
-T002,Q1476364,rector,Annemarie Weißenbacher,,2026-12-04,https://www.pmu.ac.at/en/about-the-pmu/university/presidents-office,"Annemarie Weißenbacher, DPhil, MSc",evidence,Annemarie Weissenbacher,2026-01-01,conflict,outdated,rector,different,yes,yes,yes,newer_le_1y,no,yes,yes,
-T003,Q151510,rector,Frauke Melchior,,2026-12-04,https://www.uni-heidelberg.de/en/institutions/rectorate,,basic,Frauke Melchior,2023-10-01,same,same,rector,same,yes,yes,yes,newer_gt_1y,no,na,yes,
-T004,Q151510,rector,Frauke Melchior,,2026-12-04,https://www.uni-heidelberg.de/en/institutions/rectorate,"Rector of Heidelberg University
-Prof. Dr Frauke Melchior",evidence,Frauke Melchior,2023-10-01,same,same,rector,same,yes,yes,yes,newer_gt_1y,no,yes,yes,
-T005,Q151510,qs_ranking,86,,2026-12-04,https://www.uni-heidelberg.de/en/research/research-profile/heidelberg-university-in-international-comparison,,basic,80,2026-01-01,conflict,conflict,qs_ranking,different,yes,yes,no,unknown,no,na,yes,
-T006,Q151510,students,32178,,2026-12-04,https://www.uni-heidelberg.de/en/university/facts-figures,,basic,1107,2021-09-01,conflict,conflict,students,different,yes,yes,no,unknown,no,na,yes,
-T007,Q152171,rector,Michael Hoch,2015-05,2026-12-04,https://www.uni-bonn.de/en/university/organisation-and-institutions/rectorate/rector,Professor Michael Hoch has been the 143rd Rector of the University of Bonn since May 2015.,evidence,Michael Hoch,,same,same,rector,same,yes,no,no,unknown,yes,yes,yes,
-T008,Q153012,qs_ranking,500,2027,2026-12-04,https://www.uni-potsdam.de/en/explore-the-up/up-at-a-glance/rankings,,basic,477,2026-01-01,conflict,outdated,qs_ranking,different,yes,yes,no,newer_le_1y,yes,na,yes,
-T009,Q154561,rector,Andreas Marx,,2026-12-04,https://www.uni-jena.de/en/2405/executive-board,,basic,,,new,new,rector,different,no,no,no,unknown,no,na,yes,
-T010,Q154561,rector,Andreas Marx,,2026-12-04,https://www.uni-jena.de/en/2405/executive-board,"President
-Prof. Dr Andreas Marx",evidence,,,new,new,rector,different,no,no,no,unknown,no,yes,yes,
-T011,Q168426,rector,Susanne Menzel-Riedl,,2026-12-04,https://www.uni-muenster.de/Rektorat/en/index.shtml,,basic,Johannes Wessels,,conflict,conflict,rector,different,yes,no,no,unknown,no,na,yes,
-T012,Q168426,rector,Susanne Menzel-Riedl,,2026-12-04,https://www.uni-muenster.de/Rektorat/en/index.shtml,"Prof. Dr.
-Susanne
-Menzel-Riedl
-Rector",evidence,Johannes Wessels,,conflict,conflict,rector,different,yes,no,no,unknown,no,yes,yes,
+T001,Q151510,qs_ranking,86,,2026-12-04,https://www.uni-heidelberg.de/en/research/research-profile/heidelberg-university-in-international-comparison,,basic,80,2026-01-01,conflict,conflict,qs_ranking,different,yes,yes,no,unknown,no,na,yes,
+T002,Q151510,qs_ranking,86,,2026-12-04,https://www.uni-heidelberg.de/en/research/research-profile/heidelberg-university-in-international-comparison,"QS World University Ranking
+3
+30
+86",evidence,80,2026-01-01,conflict,conflict,qs_ranking,different,yes,yes,no,unknown,no,yes,yes,
+T003,Q151510,students,32178,,2026-12-04,https://www.uni-heidelberg.de/en/university/facts-figures,,basic,1107,2021-09-01,conflict,conflict,students,different,yes,yes,no,unknown,no,na,yes,
+T004,Q151510,students,32178,,2026-12-04,https://www.uni-heidelberg.de/en/university/facts-figures,"32,178 Students",evidence,1107,2021-09-01,conflict,conflict,students,different,yes,yes,no,unknown,no,yes,yes,
+T005,Q152171,students,31318,December 2025,2026-12-04,https://www.uni-bonn.de/en/university/about-the-university/facts-and-figures,,basic,36805,2021-01-01,conflict,conflict,students,different,yes,yes,no,unknown,no,na,yes,
+T006,Q152171,students,31318,December 2025,2026-12-04,https://www.uni-bonn.de/en/university/about-the-university/facts-and-figures,"31,318 students (of which about 5,285 are from abroad)",evidence,36805,2021-01-01,conflict,conflict,students,different,yes,yes,no,unknown,no,yes,yes,
+T007,Q153012,qs_ranking,500,2027,2026-12-04,https://www.uni-potsdam.de/en/explore-the-up/up-at-a-glance/rankings,,basic,477,2026-01-01,conflict,outdated,qs_ranking,different,yes,yes,no,newer_le_1y,yes,na,yes,
+T008,Q153012,qs_ranking,500,2027,2026-12-04,https://www.uni-potsdam.de/en/explore-the-up/up-at-a-glance/rankings,The University of Potsdam is currently ranked in place 500 (QS WUR 2027) .,evidence,477,2026-01-01,conflict,outdated,qs_ranking,different,yes,yes,no,newer_le_1y,yes,yes,yes,
+T009,Q161976,students,25000,2025/26,2026-12-04,https://www.uni-wuerzburg.de/en/university/facts-and-figures/,,basic,27149,2021-01-01,conflict,outdated,students,different,yes,yes,no,newer_gt_1y,yes,na,yes,
+T010,Q161976,students,25000,2025/26,2026-12-04,https://www.uni-wuerzburg.de/en/university/facts-and-figures/,"About 25,000 students in the winter semester 2025/26,",evidence,27149,2021-01-01,conflict,outdated,students,different,yes,yes,no,newer_gt_1y,yes,yes,yes,
+T011,Q168426,students,41217,winter semester 2025/26,2026-12-04,https://www.uni-muenster.de/profil/en/zahlen.shtml,,basic,43728,2021-01-01,conflict,conflict,students,different,yes,yes,no,unknown,no,na,yes,
+T012,Q168426,students,41217,winter semester 2025/26,2026-12-04,https://www.uni-muenster.de/profil/en/zahlen.shtml,"41,217 students",evidence,43728,2021-01-01,conflict,conflict,students,different,yes,yes,no,unknown,no,yes,yes,
 T013,Q273263,students,43055,2026/27,2026-12-04,https://www.rwth-aachen.de/cms/root/wir/Profil/~enw/Daten-Fakten/lidx/1/,,basic,47521,2021-01-01,conflict,outdated,students,different,yes,yes,no,newer_gt_1y,yes,na,yes,
 T014,Q273263,students,43055,2026/27,2026-12-04,https://www.rwth-aachen.de/cms/root/wir/Profil/~enw/Daten-Fakten/lidx/1/,"43,055 students in the winter semester of 2026/27",evidence,47521,2021-01-01,conflict,outdated,students,different,yes,yes,no,newer_gt_1y,yes,yes,yes,
-T015,Q55044,rector,Matthias H. Tschöp,,2026-12-04,https://www.lmu.de/en/about-lmu/lmu-at-a-glance/facts-and-figures/lmu-in-rankings/,,basic,,,new,new,rector,different,no,no,no,unknown,no,na,yes,
-T016,Q55044,qs_ranking,61,2026,2026-12-04,https://www.lmu.de/en/about-lmu/lmu-at-a-glance/facts-and-figures/lmu-in-rankings/,,basic,54,2026-01-01,conflict,conflict,qs_ranking,different,yes,yes,no,page_not_newer,yes,na,yes,
-T017,Q55044,rector,Matthias H. Tschöp,,2026-12-04,https://www.lmu.de/en/about-lmu/lmu-at-a-glance/facts-and-figures/lmu-in-rankings/,"Matthias H. Tschöp, President of LMU",evidence,,,new,new,rector,different,no,no,no,unknown,no,yes,yes,
-T018,Q55044,qs_ranking,61,2026,2026-12-04,https://www.lmu.de/en/about-lmu/lmu-at-a-glance/facts-and-figures/lmu-in-rankings/,#61 globally,evidence,54,2026-01-01,conflict,conflict,qs_ranking,different,yes,yes,no,page_not_newer,yes,yes,yes,
+T015,Q310695,students,24437,winter semester 2025/26,2026-12-04,https://www.tu-darmstadt.de/universitaet/index.en.jsp,,basic,24969,2021-01-01,conflict,conflict,students,different,yes,yes,no,unknown,no,na,yes,
+T016,Q310695,students,24437,winter semester 2025/26,2026-12-04,https://www.tu-darmstadt.de/universitaet/index.en.jsp,24.437 students (of which are 33% women and 28% foreign students),evidence,24969,2021-01-01,conflict,conflict,students,different,yes,yes,no,unknown,no,yes,yes,
+T017,Q55044,rector,Matthias H. Tschöp,,2026-12-04,https://www.lmu.de/en/about-lmu/lmu-at-a-glance/facts-and-figures/lmu-in-rankings/,,basic,,,new,new,rector,different,no,no,no,unknown,no,na,yes,
+T018,Q55044,qs_ranking,61,2026,2026-12-04,https://www.lmu.de/en/about-lmu/lmu-at-a-glance/facts-and-figures/lmu-in-rankings/,,basic,54,2026-01-01,conflict,conflict,qs_ranking,different,yes,yes,no,page_not_newer,yes,na,yes,
+T019,Q55044,rector,Matthias H. Tschöp,,2026-12-04,https://www.lmu.de/en/about-lmu/lmu-at-a-glance/facts-and-figures/lmu-in-rankings/,"Matthias H. Tschöp, President of LMU",evidence,,,new,new,rector,different,no,no,no,unknown,no,yes,yes,
+T020,Q55044,qs_ranking,61,2026,2026-12-04,https://www.lmu.de/en/about-lmu/lmu-at-a-glance/facts-and-figures/lmu-in-rankings/,#61 globally,evidence,54,2026-01-01,conflict,conflict,qs_ranking,different,yes,yes,no,page_not_newer,yes,yes,yes,
