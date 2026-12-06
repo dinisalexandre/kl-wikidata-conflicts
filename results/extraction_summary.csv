@@ -1,22 +1,22 @@
 ﻿university_qid,university,page,prompt,num_triples,n_rector,n_students,n_qs_ranking,n_rejected,evidence_verbatim,tokens_used,time_s
 Q273263,RWTH Aachen University,Q273263_pwj_rektorat.txt,basic,0,0,0,0,0,,,
 Q273263,RWTH Aachen University,Q273263_pwj_rektorat.txt,evidence,0,0,0,0,0,0,,
-Q273263,RWTH Aachen University,Q273263_lidx_1.txt,basic,1,0,1,0,0,,,
-Q273263,RWTH Aachen University,Q273263_lidx_1.txt,evidence,1,0,1,0,0,1,,
+Q273263,RWTH Aachen University,Q273263_lidx_1.txt,basic,1,0,1,0,0,,5414,5.49
+Q273263,RWTH Aachen University,Q273263_lidx_1.txt,evidence,1,0,1,0,0,1,5359,5.58
 Q689400,TU Wien,Q689400_rectorate_rector.txt,basic,0,0,0,0,0,,,
 Q689400,TU Wien,Q689400_rectorate_rector.txt,evidence,0,0,0,0,0,0,,
 Q689400,TU Wien,Q689400_about-tu-wien_facts-and-figures.txt,basic,0,0,0,0,0,,,
 Q689400,TU Wien,Q689400_about-tu-wien_facts-and-figures.txt,evidence,0,0,0,0,0,0,,
 Q310695,Technical University of Darmstadt,Q310695_praesidium_index_en_jsp.txt,basic,0,0,0,0,0,,,
 Q310695,Technical University of Darmstadt,Q310695_praesidium_index_en_jsp.txt,evidence,0,0,0,0,0,0,,
-Q310695,Technical University of Darmstadt,Q310695_universitaet_index_en_jsp.txt,basic,0,0,0,0,0,,,
-Q310695,Technical University of Darmstadt,Q310695_universitaet_index_en_jsp.txt,evidence,0,0,0,0,0,0,,
+Q310695,Technical University of Darmstadt,Q310695_universitaet_index_en_jsp.txt,basic,1,0,1,0,0,,3339,4.88
+Q310695,Technical University of Darmstadt,Q310695_universitaet_index_en_jsp.txt,evidence,1,0,1,0,0,1,3316,4.53
 Q153012,University of Potsdam,Q153012_organization_directorate.txt,basic,0,0,0,0,0,,,
 Q153012,University of Potsdam,Q153012_organization_directorate.txt,evidence,0,0,0,0,0,0,,
 Q153012,University of Potsdam,Q153012_up-at-a-glance_overview.txt,basic,0,0,0,0,0,,,
 Q153012,University of Potsdam,Q153012_up-at-a-glance_overview.txt,evidence,0,0,0,0,0,0,,
-Q153012,University of Potsdam,Q153012_up-at-a-glance_rankings.txt,basic,1,0,0,1,0,,4802,7.88
-Q153012,University of Potsdam,Q153012_up-at-a-glance_rankings.txt,evidence,0,0,0,0,0,0,,
+Q153012,University of Potsdam,Q153012_up-at-a-glance_rankings.txt,basic,1,0,0,1,0,,4851,4.03
+Q153012,University of Potsdam,Q153012_up-at-a-glance_rankings.txt,evidence,1,0,0,1,0,1,5594,7.44
 Q54096,University of Cologne,Q54096_structure-governance_rectorate.txt,basic,0,0,0,0,0,,,
 Q54096,University of Cologne,Q54096_structure-governance_rectorate.txt,evidence,0,0,0,0,0,0,,
 Q54096,University of Cologne,Q54096_university_at-a-glance.txt,basic,0,0,0,0,0,,,
@@ -27,40 +27,40 @@ Q707272,University of Bamberg,Q707272_president.txt,basic,0,0,0,0,0,,,
 Q707272,University of Bamberg,Q707272_president.txt,evidence,0,0,0,0,0,0,,
 Q707272,University of Bamberg,Q707272_university.txt,basic,0,0,0,0,0,,,
 Q707272,University of Bamberg,Q707272_university.txt,evidence,0,0,0,0,0,0,,
-Q168426,University of Münster,Q168426_rektorat_index_shtml.txt,basic,1,1,0,0,0,,,
-Q168426,University of Münster,Q168426_rektorat_index_shtml.txt,evidence,1,1,0,0,0,1,,
-Q168426,University of Münster,Q168426_profil_zahlen_shtml.txt,basic,0,0,0,0,0,,,
-Q168426,University of Münster,Q168426_profil_zahlen_shtml.txt,evidence,0,0,0,0,0,0,,
-Q154561,University of Jena,Q154561_2405_executive-board.txt,basic,1,1,0,0,0,,,
-Q154561,University of Jena,Q154561_2405_executive-board.txt,evidence,1,1,0,0,0,1,,
+Q168426,University of Münster,Q168426_rektorat_index_shtml.txt,basic,0,0,0,0,0,,,
+Q168426,University of Münster,Q168426_rektorat_index_shtml.txt,evidence,0,0,0,0,0,0,,
+Q168426,University of Münster,Q168426_profil_zahlen_shtml.txt,basic,1,0,1,0,0,,2671,52.53
+Q168426,University of Münster,Q168426_profil_zahlen_shtml.txt,evidence,1,0,1,0,0,1,2416,4.64
+Q154561,University of Jena,Q154561_2405_executive-board.txt,basic,0,0,0,0,0,,,
+Q154561,University of Jena,Q154561_2405_executive-board.txt,evidence,0,0,0,0,0,0,,
 Q154561,University of Jena,Q154561_39215_profile.txt,basic,0,0,0,0,0,,,
 Q154561,University of Jena,Q154561_39215_profile.txt,evidence,0,0,0,0,0,0,,
 Q161976,University of Würzburg,Q161976_news_uni-wuerzburg-neuer-praesident.txt,basic,0,0,0,0,0,,,
 Q161976,University of Würzburg,Q161976_news_uni-wuerzburg-neuer-praesident.txt,evidence,0,0,0,0,0,0,,
-Q161976,University of Würzburg,Q161976_university_facts-and-figures.txt,basic,0,0,0,0,0,,,
-Q161976,University of Würzburg,Q161976_university_facts-and-figures.txt,evidence,0,0,0,0,0,0,,
-Q151510,Heidelberg University,Q151510_institutions_rectorate.txt,basic,1,1,0,0,0,,1764,43.12
-Q151510,Heidelberg University,Q151510_institutions_rectorate.txt,evidence,1,1,0,0,0,1,3640,51.37
-Q151510,Heidelberg University,Q151510_university_facts-figures.txt,basic,1,0,1,0,0,,1909,46.68
-Q151510,Heidelberg University,Q151510_university_facts-figures.txt,evidence,0,0,0,0,0,0,,
-Q151510,Heidelberg University,Q151510_research-profile_heidelberg-university-in-internat.txt,basic,1,0,0,1,0,,2144,41.92
-Q151510,Heidelberg University,Q151510_research-profile_heidelberg-university-in-internat.txt,evidence,0,0,0,0,0,0,3488,47.07
-Q1476364,Paracelsus Medical University,Q1476364_university_presidents-office.txt,basic,1,1,0,0,0,,4170,42.07
-Q1476364,Paracelsus Medical University,Q1476364_university_presidents-office.txt,evidence,1,1,0,0,0,1,5339,39.56
-Q470487,Bucerius Law School,Q470487_international_bucerius-at-a-glance.txt,basic,0,0,0,0,0,,,
-Q470487,Bucerius Law School,Q470487_international_bucerius-at-a-glance.txt,evidence,0,0,0,0,0,0,,
+Q161976,University of Würzburg,Q161976_university_facts-and-figures.txt,basic,1,0,1,0,0,,3270,4.6
+Q161976,University of Würzburg,Q161976_university_facts-and-figures.txt,evidence,1,0,1,0,0,1,3487,4.96
+Q151510,Heidelberg University,Q151510_institutions_rectorate.txt,basic,0,0,0,0,0,,,
+Q151510,Heidelberg University,Q151510_institutions_rectorate.txt,evidence,0,0,0,0,0,0,,
+Q151510,Heidelberg University,Q151510_university_facts-figures.txt,basic,1,0,1,0,0,,1718,3.78
+Q151510,Heidelberg University,Q151510_university_facts-figures.txt,evidence,1,0,1,0,0,1,2010,7.31
+Q151510,Heidelberg University,Q151510_research-profile_heidelberg-university-in-internat.txt,basic,1,0,0,1,0,,1895,5.19
+Q151510,Heidelberg University,Q151510_research-profile_heidelberg-university-in-internat.txt,evidence,1,0,0,1,0,1,3687,14.52
+Q1476364,Paracelsus Medical University,Q1476364_university_presidents-office.txt,basic,0,0,0,0,0,,,
+Q1476364,Paracelsus Medical University,Q1476364_university_presidents-office.txt,evidence,0,0,0,0,0,0,,
+Q470487,Bucerius Law School,Q470487_international_bucerius-at-a-glance.txt,basic,0,0,0,0,0,,3682,3.58
+Q470487,Bucerius Law School,Q470487_international_bucerius-at-a-glance.txt,evidence,0,0,0,0,0,0,3875,5.06
 Q152171,University of Bonn,Q152171_rectorate_rector.txt,basic,0,0,0,0,0,,,
-Q152171,University of Bonn,Q152171_rectorate_rector.txt,evidence,1,1,0,0,0,1,4397,10.85
-Q152171,University of Bonn,Q152171_about-the-university_facts-and-figures.txt,basic,0,0,0,0,0,,,
-Q152171,University of Bonn,Q152171_about-the-university_facts-and-figures.txt,evidence,0,0,0,0,0,0,,
+Q152171,University of Bonn,Q152171_rectorate_rector.txt,evidence,0,0,0,0,0,0,,
+Q152171,University of Bonn,Q152171_about-the-university_facts-and-figures.txt,basic,1,0,1,0,0,,2946,3.99
+Q152171,University of Bonn,Q152171_about-the-university_facts-and-figures.txt,evidence,1,0,1,0,0,1,3976,7.06
 Q317032,University of Düsseldorf,Q317032_organisation-and-bodies_rectorate.txt,basic,0,0,0,0,0,,,
 Q317032,University of Düsseldorf,Q317032_organisation-and-bodies_rectorate.txt,evidence,0,0,0,0,0,0,,
 Q32120,Martin Luther University Halle-Wittenberg,Q32120_home.txt,basic,0,0,0,0,0,,,
 Q32120,Martin Luther University Halle-Wittenberg,Q32120_home.txt,evidence,0,0,0,0,0,0,,
 Q55044,LMU Munich,Q55044_organizational-structure_president.txt,basic,0,0,0,0,0,,,
 Q55044,LMU Munich,Q55044_organizational-structure_president.txt,evidence,0,0,0,0,0,0,,
-Q55044,LMU Munich,Q55044_facts-and-figures_lmu-in-rankings.txt,basic,2,1,0,1,0,,,
-Q55044,LMU Munich,Q55044_facts-and-figures_lmu-in-rankings.txt,evidence,2,1,0,1,0,2,,
+Q55044,LMU Munich,Q55044_facts-and-figures_lmu-in-rankings.txt,basic,2,1,0,1,0,,4179,5.7
+Q55044,LMU Munich,Q55044_facts-and-figures_lmu-in-rankings.txt,evidence,2,1,0,1,0,2,4779,6.56
 Q447354,Clausthal University of Technology,Q447354_management-administration_presidential-board.txt,basic,0,0,0,0,0,,,
 Q447354,Clausthal University of Technology,Q447354_management-administration_presidential-board.txt,evidence,0,0,0,0,0,0,,
 Q447354,Clausthal University of Technology,Q447354_about-us_facts-figures.txt,basic,0,0,0,0,0,,,
