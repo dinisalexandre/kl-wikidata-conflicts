@@ -15,6 +15,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from rules import KGState, kg_from_statements, kg_from_series  # noqa: E402
 
+import re
+from datetime import date
+
+_MONTHS = ["january", "february", "march", "april", "may", "june", "july",
+           "august", "september", "october", "november", "december"]
+
 ROOT = Path(__file__).resolve().parents[2]
 SNAPSHOT_DATE = "2026-11-28"
 FILES = {p: ROOT / "data" / f"kg_snapshot_{SNAPSHOT_DATE}_{n}.csv"
@@ -27,18 +33,20 @@ def qid_of(uri):
 
 
 def parse_date(s):
-    """'2021-01-01T00:00:00Z' | '2021-01-01' | '2024' | '2024/25' | '' -> date | None"""
-    if not s:
+    if s is None:
         return None
     s = str(s).strip()
+    if not s:
+        return None
     m = re.match(r"(\d{4})-(\d{2})-(\d{2})", s)
     if m:
-        try:
-            return date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
-        except ValueError:
-            return date(int(m.group(1)), 1, 1)
-    m = re.match(r"(\d{4})", s)
-    return date(int(m.group(1)), 1, 1) if m else None
+        return date(int(m[1]), int(m[2]), int(m[3]))
+    y = re.search(r"(?<!\d)((?:19|20)\d{2})(?!\d)", s)
+    if not y:
+        return None
+    low = s.lower()
+    month = next((i for i, name in enumerate(_MONTHS, 1) if re.search(rf"\b{name}\b", low)), 1)
+    return date(int(y.group(1)), month, 1)
 
 
 def _rows(path):

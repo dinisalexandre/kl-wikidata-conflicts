@@ -44,6 +44,9 @@ def test_bridge():
 def test_parse_date():
     assert parse_date("2021-01-01T00:00:00Z") == date(2021, 1, 1)
     assert parse_date("2024/25") == date(2024, 1, 1) and parse_date("") is None
+    assert parse_date("December 2025") == date(2025, 12, 1)
+    assert parse_date("winter semester 2025/26") == date(2025, 1, 1)
+    assert parse_date("2027") == date(2027, 1, 1)
 
 def test_queue_end_to_end():
     with tempfile.TemporaryDirectory() as d:
