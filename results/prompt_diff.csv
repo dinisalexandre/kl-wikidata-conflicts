@@ -1,5 +1,6 @@
 ﻿university_qid,university,page,property,normalized_value,basic_value,evidence_value,status
 Q273263,RWTH Aachen University,Q273263_lidx_1.txt,students,43055,43055,43055,both
+Q689400,TU Wien,Q689400_about-tu-wien_facts-and-figures.txt,students,27262,27262,27262,both
 Q310695,Technical University of Darmstadt,Q310695_universitaet_index_en_jsp.txt,students,24437,24437,24437,both
 Q153012,University of Potsdam,Q153012_up-at-a-glance_rankings.txt,qs_ranking,500,500,500,both
 Q168426,University of Münster,Q168426_profil_zahlen_shtml.txt,students,41217,41217,41217,both
@@ -9,3 +10,5 @@ Q151510,Heidelberg University,Q151510_research-profile_heidelberg-university-in-
 Q152171,University of Bonn,Q152171_about-the-university_facts-and-figures.txt,students,31318,31318,31318,both
 Q55044,LMU Munich,Q55044_facts-and-figures_lmu-in-rankings.txt,qs_ranking,61,61,61,both
 Q55044,LMU Munich,Q55044_facts-and-figures_lmu-in-rankings.txt,rector,matthias h tschop,Matthias H. Tschöp,Matthias H. Tschöp,both
+Q622683,University of Graz,Q622683_home.txt,students,30000,30000,,only_basic
+Q574571,University of Regensburg,Q574571_flagships_rankings.txt,qs_ranking,696,696,,only_basic
