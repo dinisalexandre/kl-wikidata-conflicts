@@ -13,8 +13,9 @@ import sys
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import requests
 from dotenv import load_dotenv
@@ -32,6 +33,30 @@ INDEX_CSV = ROOT / "data" / "pages" / "index.csv"
 CANDIDATES_CSV = ROOT / "data" / "universities_candidates.csv"
 LOGS_DIR = ROOT / "logs"
 ERRORS_DIR = LOGS_DIR / "errors"
+ATTEMPTS_CSV = LOGS_DIR / "attempts.csv"
+QUOTA_STATE_FILE = LOGS_DIR / "quota_state.json"
+
+REQUEST_TIMEOUT_S = 120
+MAX_ATTEMPTS_PER_CHUNK = 2
+RETRY_WAIT_503_S = 45
+CONSECUTIVE_FAILURE_LIMIT = 3
+FREE_TIER_DAILY_LIMIT = 20
+PORTUGAL_TZ = ZoneInfo("Europe/Lisbon")
+
+_ATTEMPTS_LOCK = threading.Lock()
+ATTEMPTS_FIELDS = [
+    "utc_timestamp",
+    "page",
+    "prompt",
+    "chunk",
+    "attempt",
+    "model",
+    "status",
+    "http_status",
+    "tokens_used",
+    "latency_s",
+    "error",
+]
 
 
 class DailyQuotaExceededError(RuntimeError):
@@ -51,6 +76,173 @@ def is_daily_quota_429(status_code: int, body: str) -> bool:
         tok in low
         for tok in ("perday", "per_day", "daily", "requestsperday", "per day")
     )
+
+
+def get_llm_tier() -> str:
+    """Return configured LLM tier ('free' or 'paid'), defaulting to 'free'."""
+    tier = os.getenv("LLM_TIER", "free").strip().lower()
+    return "paid" if tier == "paid" else "free"
+
+
+def _parse_duration_str(raw: str) -> float | None:
+    """Parse Google RPC duration string like '43455s' or '12h4m15.6s' into seconds."""
+    s = raw.strip()
+    if not s:
+        return None
+    m = re.fullmatch(
+        r"(?:(\d+)h)?(?:(\d+)m)?(?:(\d+(?:\.\d+)?)s)?",
+        s,
+        flags=re.IGNORECASE,
+    )
+    if not m or not any(m.groups()):
+        return None
+    hours = float(m.group(1) or 0)
+    minutes = float(m.group(2) or 0)
+    secs = float(m.group(3) or 0)
+    return hours * 3600.0 + minutes * 60.0 + secs
+
+
+def parse_retry_delay_seconds(body: str) -> tuple[str | None, float | None]:
+    """Extract (raw_retry_delay, seconds) from a Gemini 429 JSON error body."""
+    try:
+        data = json.loads(body)
+        err = data.get("error", {}) if isinstance(data, dict) else {}
+        for detail in err.get("details") or []:
+            if isinstance(detail, dict) and "retryDelay" in detail:
+                raw = str(detail["retryDelay"]).strip()
+                return raw, _parse_duration_str(raw)
+        msg = str(err.get("message") or "")
+        m = re.search(r"retry in\s+([0-9hms\.]+)", msg, flags=re.IGNORECASE)
+        if m:
+            raw = m.group(1).strip()
+            return raw, _parse_duration_str(raw)
+    except Exception:
+        pass
+    m = re.search(r'"retryDelay"\s*:\s*"([^"]+)"', body)
+    if m:
+        raw = m.group(1).strip()
+        return raw, _parse_duration_str(raw)
+    return None, None
+
+
+def save_quota_state(
+    body: str,
+    model: str,
+    now_utc: datetime | None = None,
+) -> Path:
+    """Persist daily-quota 429 timestamp and retryDelay to logs/quota_state.json."""
+    LOGS_DIR.mkdir(parents=True, exist_ok=True)
+    now = now_utc or datetime.now(timezone.utc)
+    raw_delay, delay_s = parse_retry_delay_seconds(body)
+    retry_after = (now + timedelta(seconds=delay_s)).isoformat() if delay_s is not None else None
+    state = {
+        "utc_timestamp": now.isoformat(),
+        "retry_delay": raw_delay,
+        "retry_delay_seconds": delay_s,
+        "retry_after_utc": retry_after,
+        "model": model,
+    }
+    QUOTA_STATE_FILE.write_text(json.dumps(state, indent=2, ensure_ascii=False), encoding="utf-8")
+    return QUOTA_STATE_FILE
+
+
+def format_portugal_time(dt_utc: datetime) -> str:
+    """Format a UTC datetime in Portugal local time (Europe/Lisbon)."""
+    local_dt = dt_utc.astimezone(PORTUGAL_TZ)
+    return local_dt.strftime("%Y-%m-%d %H:%M:%S %Z (Europe/Lisbon)")
+
+
+def check_quota_guard(now_utc: datetime | None = None) -> None:
+    """Refuse to start if logs/quota_state.json indicates the retry window has not passed."""
+    if not QUOTA_STATE_FILE.exists():
+        return
+    try:
+        state = json.loads(QUOTA_STATE_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        return
+    retry_after_raw = state.get("retry_after_utc")
+    if not retry_after_raw:
+        return
+    try:
+        retry_after = datetime.fromisoformat(retry_after_raw)
+        if retry_after.tzinfo is None:
+            retry_after = retry_after.replace(tzinfo=timezone.utc)
+    except Exception:
+        return
+    now = now_utc or datetime.now(timezone.utc)
+    if now < retry_after:
+        pt_str = format_portugal_time(retry_after)
+        raise DailyQuotaExceededError(
+            f"Quota guard active from {QUOTA_STATE_FILE}: OK to run again at {pt_str} "
+            f"(UTC: {retry_after.astimezone(timezone.utc).strftime('%Y-%m-%d %H:%M:%S UTC')})."
+        )
+
+
+def log_attempt(
+    *,
+    page: str,
+    prompt: str,
+    chunk: int,
+    attempt: int,
+    model: str,
+    status: str,
+    http_status: int | str = "",
+    tokens_used: int = 0,
+    latency_s: float = 0.0,
+    error: str = "",
+    now_utc: datetime | None = None,
+) -> None:
+    """Append one attempt record (including failed attempts) to logs/attempts.csv."""
+    LOGS_DIR.mkdir(parents=True, exist_ok=True)
+    now = now_utc or datetime.now(timezone.utc)
+    row = {
+        "utc_timestamp": now.isoformat(),
+        "page": page,
+        "prompt": prompt,
+        "chunk": chunk,
+        "attempt": attempt,
+        "model": model,
+        "status": status,
+        "http_status": http_status,
+        "tokens_used": tokens_used,
+        "latency_s": round(latency_s, 3),
+        "error": error[:300].replace("\n", " "),
+    }
+    with _ATTEMPTS_LOCK:
+        write_header = not ATTEMPTS_CSV.exists() or ATTEMPTS_CSV.stat().st_size == 0
+        with open(ATTEMPTS_CSV, "a", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=ATTEMPTS_FIELDS)
+            if write_header:
+                writer.writeheader()
+            writer.writerow(row)
+
+
+def count_today_attempts(now_utc: datetime | None = None) -> int:
+    """Count HTTP attempts recorded in logs/attempts.csv for today's UTC calendar day."""
+    if not ATTEMPTS_CSV.exists():
+        return 0
+    today_str = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc).date().isoformat()
+    count = 0
+    with _ATTEMPTS_LOCK:
+        with open(ATTEMPTS_CSV, newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                ts = (row.get("utc_timestamp") or "").strip()
+                if ts[:10] == today_str:
+                    count += 1
+    return count
+
+
+def check_free_tier_daily_limit(now_utc: datetime | None = None) -> None:
+    """On LLM_TIER=free, refuse to send more than 20 requests per calendar day."""
+    if get_llm_tier() != "free":
+        return
+    used = count_today_attempts(now_utc)
+    if used >= FREE_TIER_DAILY_LIMIT:
+        today_str = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc).date().isoformat()
+        raise DailyQuotaExceededError(
+            f"Free-tier daily limit reached: {used}/{FREE_TIER_DAILY_LIMIT} requests sent on {today_str} "
+            f"(counted in {ATTEMPTS_CSV}). Set LLM_TIER=paid in .env to disable this cap."
+        )
 
 
 def _save_error_log(
@@ -114,13 +306,12 @@ def chunk_text(text: str, max_chars: int = 28000, overlap: int = 1000) -> list[s
     return chunks
 
 
-def _call_gemini(
+def _call_gemini_once(
     prompt_text: str,
     model: str,
     api_key: str,
-    error_stem: str = "gemini",
-) -> tuple[str, dict]:
-    """Call Gemini generateContent and return (text, {modelVersion, usageMetadata, finishReason})."""
+) -> tuple[requests.Response, str, dict]:
+    """Send one Gemini generateContent request (timeout=120s)."""
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     payload = {
         "contents": [{"parts": [{"text": prompt_text}]}],
@@ -129,46 +320,33 @@ def _call_gemini(
             "responseMimeType": "application/json",
         },
     }
-    for attempt in range(1, 6):
-        resp = requests.post(
-            url,
-            headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
-            json=payload,
-            timeout=90,
-        )
-        if not resp.ok:
-            _save_error_log(error_stem, attempt, resp.status_code, resp.text, model)
-            if is_daily_quota_429(resp.status_code, resp.text):
-                raise DailyQuotaExceededError(
-                    f"Daily quota 429 on {model}: {resp.text[:300]}"
-                )
-            if resp.status_code in (429, 503) and attempt < 5:
-                wait_s = 15 * attempt
-                print(f"[RATE] {resp.status_code} on {model}, sleeping {wait_s}s...", flush=True)
-                time.sleep(wait_s)
-                continue
-            resp.raise_for_status()
-
-        data = resp.json()
-        cand0 = (data.get("candidates") or [{}])[0]
-        parts = cand0.get("content", {}).get("parts") or [{}]
-        text = parts[0].get("text", "")
-        resp_meta = {
-            "modelVersion": data.get("modelVersion"),
-            "usageMetadata": data.get("usageMetadata", {}),
-            "finishReason": cand0.get("finishReason"),
-        }
-        return text, resp_meta
-    raise RuntimeError("Gemini API failed after retries")
+    resp = requests.post(
+        url,
+        headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
+        json=payload,
+        timeout=REQUEST_TIMEOUT_S,
+    )
+    if not resp.ok:
+        return resp, resp.text, {}
+    data = resp.json()
+    cand0 = (data.get("candidates") or [{}])[0]
+    parts = cand0.get("content", {}).get("parts") or [{}]
+    text = parts[0].get("text", "")
+    resp_meta = {
+        "modelVersion": data.get("modelVersion"),
+        "usageMetadata": data.get("usageMetadata", {}),
+        "finishReason": cand0.get("finishReason"),
+    }
+    return resp, text, resp_meta
 
 
-def _call_openai_compat(
+def _call_openai_compat_once(
     prompt_text: str,
     model: str,
     api_key: str,
     base_url: str,
-    error_stem: str = "openai",
-) -> tuple[str, dict]:
+) -> tuple[requests.Response, str, dict]:
+    """Send one OpenAI-compatible chat completions request (timeout=120s)."""
     url = f"{base_url.rstrip('/')}/chat/completions"
     headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
     payload = {
@@ -176,10 +354,9 @@ def _call_openai_compat(
         "temperature": 0.0,
         "messages": [{"role": "user", "content": prompt_text}],
     }
-    resp = requests.post(url, headers=headers, json=payload, timeout=90)
+    resp = requests.post(url, headers=headers, json=payload, timeout=REQUEST_TIMEOUT_S)
     if not resp.ok:
-        _save_error_log(error_stem, 1, resp.status_code, resp.text, model)
-        resp.raise_for_status()
+        return resp, resp.text, {}
     data = resp.json()
     usage = data.get("usage", {})
     choice0 = (data.get("choices") or [{}])[0]
@@ -188,11 +365,17 @@ def _call_openai_compat(
         "usageMetadata": usage,
         "finishReason": choice0.get("finish_reason"),
     }
-    return choice0["message"]["content"], resp_meta
+    return resp, choice0["message"]["content"], resp_meta
 
 
-def call_llm(prompt_text: str, log_stem: str) -> tuple[list[dict], dict]:
-    """Call configured LLM with max 2 retries on invalid JSON; log raw response and metadata."""
+def call_llm(
+    prompt_text: str,
+    log_stem: str,
+    page_name: str = "",
+    prompt_name: str = "",
+    chunk_idx: int = 1,
+) -> tuple[list[dict], dict]:
+    """Call configured LLM with max 2 attempts per chunk; log every attempt to attempts.csv."""
     provider = os.getenv("LLM_PROVIDER", "gemini").strip().lower()
     model = os.getenv("LLM_MODEL", "gemini-3.5-flash").strip()
     api_key = (
@@ -207,20 +390,97 @@ def call_llm(prompt_text: str, log_stem: str) -> tuple[list[dict], dict]:
         )
 
     LOGS_DIR.mkdir(parents=True, exist_ok=True)
-    last_err = None
+    last_err: Exception | None = None
     total_tokens = 0
-    last_resp_meta: dict = {}
     attempts_used = 0
-    for attempt in range(1, 3):
+
+    for attempt in range(1, MAX_ATTEMPTS_PER_CHUNK + 1):
+        check_free_tier_daily_limit()
         attempts_used = attempt
-        if provider == "gemini":
-            raw, resp_meta = _call_gemini(prompt_text, model, api_key, error_stem=log_stem)
-        else:
-            base_url = os.getenv("LLM_BASE_URL", "https://api.openai.com/v1")
-            raw, resp_meta = _call_openai_compat(
-                prompt_text, model, api_key, base_url, error_stem=log_stem
+        t_req = time.perf_counter()
+        try:
+            if provider == "gemini":
+                resp, raw, resp_meta = _call_gemini_once(prompt_text, model, api_key)
+            else:
+                base_url = os.getenv("LLM_BASE_URL", "https://api.openai.com/v1")
+                resp, raw, resp_meta = _call_openai_compat_once(
+                    prompt_text, model, api_key, base_url
+                )
+        except requests.exceptions.Timeout as exc:
+            latency = time.perf_counter() - t_req
+            last_err = exc
+            _save_error_log(log_stem, attempt, "timeout", str(exc), model)
+            log_attempt(
+                page=page_name or log_stem,
+                prompt=prompt_name,
+                chunk=chunk_idx,
+                attempt=attempt,
+                model=model,
+                status="timeout",
+                http_status="timeout",
+                latency_s=latency,
+                error=str(exc),
             )
-        last_resp_meta = resp_meta
+            if attempt < MAX_ATTEMPTS_PER_CHUNK:
+                print(f"[TIMEOUT] {log_stem} attempt {attempt}, retrying...", flush=True)
+                continue
+            raise RuntimeError(f"Request timed out after {attempts_used} attempts: {exc}") from exc
+        except requests.exceptions.RequestException as exc:
+            latency = time.perf_counter() - t_req
+            _save_error_log(log_stem, attempt, "request_error", str(exc), model)
+            log_attempt(
+                page=page_name or log_stem,
+                prompt=prompt_name,
+                chunk=chunk_idx,
+                attempt=attempt,
+                model=model,
+                status="request_error",
+                http_status="error",
+                latency_s=latency,
+                error=str(exc),
+            )
+            raise
+
+        latency = time.perf_counter() - t_req
+        if not resp.ok:
+            _save_error_log(log_stem, attempt, resp.status_code, raw, model)
+            if is_daily_quota_429(resp.status_code, raw):
+                save_quota_state(raw, model)
+                log_attempt(
+                    page=page_name or log_stem,
+                    prompt=prompt_name,
+                    chunk=chunk_idx,
+                    attempt=attempt,
+                    model=model,
+                    status="daily_quota_429",
+                    http_status=resp.status_code,
+                    latency_s=latency,
+                    error=raw[:300],
+                )
+                raise DailyQuotaExceededError(
+                    f"Daily quota 429 on {model}: {raw[:300]}"
+                )
+            log_attempt(
+                page=page_name or log_stem,
+                prompt=prompt_name,
+                chunk=chunk_idx,
+                attempt=attempt,
+                model=model,
+                status=f"http_{resp.status_code}",
+                http_status=resp.status_code,
+                latency_s=latency,
+                error=raw[:300],
+            )
+            if resp.status_code in (429, 503) and attempt < MAX_ATTEMPTS_PER_CHUNK:
+                wait_s = RETRY_WAIT_503_S
+                print(
+                    f"[RATE] {resp.status_code} on {model} ({log_stem}), sleeping {wait_s}s before retry...",
+                    flush=True,
+                )
+                time.sleep(wait_s)
+                continue
+            resp.raise_for_status()
+
         usage = resp_meta.get("usageMetadata") or {}
         toks = int(usage.get("totalTokenCount") or usage.get("total_tokens") or 0)
         total_tokens += toks
@@ -232,6 +492,17 @@ def call_llm(prompt_text: str, log_stem: str) -> tuple[list[dict], dict]:
         try:
             parsed = json.loads(cleaned)
             if isinstance(parsed, list):
+                log_attempt(
+                    page=page_name or log_stem,
+                    prompt=prompt_name,
+                    chunk=chunk_idx,
+                    attempt=attempt,
+                    model=model,
+                    status="ok",
+                    http_status=resp.status_code,
+                    tokens_used=toks,
+                    latency_s=latency,
+                )
                 return parsed, {
                     "model": model,
                     "modelVersion": resp_meta.get("modelVersion"),
@@ -243,9 +514,25 @@ def call_llm(prompt_text: str, log_stem: str) -> tuple[list[dict], dict]:
             last_err = ValueError("Expected JSON array")
         except Exception as exc:
             last_err = exc
+
+        log_attempt(
+            page=page_name or log_stem,
+            prompt=prompt_name,
+            chunk=chunk_idx,
+            attempt=attempt,
+            model=model,
+            status="bad_json",
+            http_status=resp.status_code,
+            tokens_used=toks,
+            latency_s=latency,
+            error=str(last_err),
+        )
         _save_error_log(f"{log_stem}_badjson", attempt, "200_badjson", raw, model)
-        time.sleep(1.0)
-    raise RuntimeError(f"LLM failed to return valid JSON array after {attempts_used} attempts: {last_err}")
+        if attempt < MAX_ATTEMPTS_PER_CHUNK:
+            time.sleep(1.0)
+    raise RuntimeError(
+        f"LLM failed after {attempts_used} attempts: {last_err}"
+    )
 
 
 def validate_record(
@@ -369,7 +656,13 @@ def extract_page(
     try:
         for idx, chunk in enumerate(chunks, 1):
             prompt_text = format_prompt(template, uni_name, meta["university_qid"], chunk)
-            recs_c, call_meta = call_llm(prompt_text, f"{page_path.stem}_{prompt_name}_c{idx}")
+            recs_c, call_meta = call_llm(
+                prompt_text,
+                f"{page_path.stem}_{prompt_name}_c{idx}",
+                page_name=page_path.name,
+                prompt_name=prompt_name,
+                chunk_idx=idx,
+            )
             mv = call_meta.get("modelVersion")
             if mv:
                 if model_version is not None and mv != model_version:
@@ -582,6 +875,14 @@ def main() -> None:
     if args.priority_csv and not args.run_plan:
         pages = sort_pages_by_priority(pages, args.priority_csv)
 
+    if not args.dry_run:
+        try:
+            check_quota_guard()
+            check_free_tier_daily_limit()
+        except DailyQuotaExceededError as exc:
+            print(f"[QUOTA] {exc}", flush=True)
+            raise SystemExit(2)
+
     requested_model = os.getenv("LLM_MODEL", "gemini-3.5-flash").strip()
     stem_to_meta, qid_to_name = load_metadata()
     prompts_to_run = ["basic", "evidence"] if args.prompt == "both" else [args.prompt]
@@ -629,6 +930,7 @@ def main() -> None:
         return p, pname, valid, rejected
 
     finished_in_session: list[tuple[str, str]] = []
+    consecutive_failures = 0
     stop_reason: str | None = None
     stop_code = 0
 
@@ -653,6 +955,7 @@ def main() -> None:
             try:
                 p, pname, valid, rejected = _run_job(job)
                 if not args.dry_run:
+                    consecutive_failures = 0
                     finished_in_session.append((p.name, pname))
                     if len(finished_in_session) == 1:
                         write_model_provenance(requested_model)
@@ -676,7 +979,17 @@ def main() -> None:
                 _print_stop_summary()
                 raise SystemExit(stop_code)
             except Exception as exc:
+                consecutive_failures += 1
                 print(f"[ERR] [{job[1]}] {job[0].name}: {exc}", flush=True)
+                if consecutive_failures >= CONSECUTIVE_FAILURE_LIMIT:
+                    stop_reason = (
+                        f"Stopped cleanly after {consecutive_failures} consecutive failed runs "
+                        f"(last error: {exc})"
+                    )
+                    stop_code = 4
+                    write_model_provenance(requested_model)
+                    _print_stop_summary()
+                    raise SystemExit(stop_code)
         if not args.dry_run:
             write_model_provenance(requested_model)
     else:
@@ -705,6 +1018,7 @@ def main() -> None:
                 job = in_flight.pop(fut)
                 try:
                     p, pname, valid, rejected = fut.result()
+                    consecutive_failures = 0
                     finished_in_session.append((p.name, pname))
                     ev_ok = sum(1 for r in valid if r.get("evidence_in_text"))
                     print(
@@ -722,7 +1036,15 @@ def main() -> None:
                     stop_code = 3
                     break
                 except Exception as exc:
+                    consecutive_failures += 1
                     print(f"[ERR] [{job[1]}] {job[0].name}: {exc}", flush=True)
+                    if consecutive_failures >= CONSECUTIVE_FAILURE_LIMIT:
+                        stop_reason = (
+                            f"Stopped cleanly after {consecutive_failures} consecutive failed runs "
+                            f"(last error: {exc})"
+                        )
+                        stop_code = 4
+                        break
 
                 if stop_reason is None:
                     _submit_next()
