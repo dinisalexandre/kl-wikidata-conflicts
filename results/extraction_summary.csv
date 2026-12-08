@@ -21,14 +21,14 @@ Q54096,University of Cologne,Q54096_structure-governance_rectorate.txt,basic,0,0
 Q54096,University of Cologne,Q54096_structure-governance_rectorate.txt,evidence,0,0,0,0,0,0,,
 Q54096,University of Cologne,Q54096_university_at-a-glance.txt,basic,0,0,0,0,0,,,
 Q54096,University of Cologne,Q54096_university_at-a-glance.txt,evidence,0,0,0,0,0,0,,
-Q54096,University of Cologne,Q54096_rankings__awards_index_eng_html.txt,basic,0,0,0,0,0,,,
-Q54096,University of Cologne,Q54096_rankings__awards_index_eng_html.txt,evidence,0,0,0,0,0,0,,
-Q707272,University of Bamberg,Q707272_president.txt,basic,0,0,0,0,0,,,
-Q707272,University of Bamberg,Q707272_president.txt,evidence,0,0,0,0,0,0,,
+Q54096,University of Cologne,Q54096_rankings__awards_index_eng_html.txt,basic,0,0,0,0,0,,2413,20.47
+Q54096,University of Cologne,Q54096_rankings__awards_index_eng_html.txt,evidence,0,0,0,0,0,0,2472,77.57
+Q707272,University of Bamberg,Q707272_president.txt,basic,1,1,0,0,0,,2190,50.03
+Q707272,University of Bamberg,Q707272_president.txt,evidence,0,0,0,0,0,0,0,0.92
 Q707272,University of Bamberg,Q707272_university.txt,basic,0,0,0,0,0,,,
 Q707272,University of Bamberg,Q707272_university.txt,evidence,0,0,0,0,0,0,,
 Q168426,University of Münster,Q168426_rektorat_index_shtml.txt,basic,1,1,0,0,0,,2773,3.2
-Q168426,University of Münster,Q168426_rektorat_index_shtml.txt,evidence,0,0,0,0,0,0,0,0.01
+Q168426,University of Münster,Q168426_rektorat_index_shtml.txt,evidence,1,1,0,0,0,1,4088,22.37
 Q168426,University of Münster,Q168426_profil_zahlen_shtml.txt,basic,1,0,1,0,0,,2671,52.53
 Q168426,University of Münster,Q168426_profil_zahlen_shtml.txt,evidence,1,0,1,0,0,1,2416,4.64
 Q154561,University of Jena,Q154561_2405_executive-board.txt,basic,1,1,0,0,0,,1760,2.3
@@ -53,30 +53,30 @@ Q152171,University of Bonn,Q152171_rectorate_rector.txt,basic,0,0,0,0,0,,,
 Q152171,University of Bonn,Q152171_rectorate_rector.txt,evidence,0,0,0,0,0,0,,
 Q152171,University of Bonn,Q152171_about-the-university_facts-and-figures.txt,basic,1,0,1,0,0,,2946,3.99
 Q152171,University of Bonn,Q152171_about-the-university_facts-and-figures.txt,evidence,1,0,1,0,0,1,3976,7.06
-Q317032,University of Düsseldorf,Q317032_organisation-and-bodies_rectorate.txt,basic,0,0,0,0,0,,,
-Q317032,University of Düsseldorf,Q317032_organisation-and-bodies_rectorate.txt,evidence,0,0,0,0,0,0,,
-Q32120,Martin Luther University Halle-Wittenberg,Q32120_home.txt,basic,0,0,0,0,0,,,
-Q32120,Martin Luther University Halle-Wittenberg,Q32120_home.txt,evidence,0,0,0,0,0,0,,
+Q317032,University of Düsseldorf,Q317032_organisation-and-bodies_rectorate.txt,basic,1,1,0,0,0,,11040,37.14
+Q317032,University of Düsseldorf,Q317032_organisation-and-bodies_rectorate.txt,evidence,1,1,0,0,0,1,12035,37.89
+Q32120,Martin Luther University Halle-Wittenberg,Q32120_home.txt,basic,1,1,0,0,0,,2113,37.86
+Q32120,Martin Luther University Halle-Wittenberg,Q32120_home.txt,evidence,1,1,0,0,0,1,2748,31.89
 Q55044,LMU Munich,Q55044_organizational-structure_president.txt,basic,0,0,0,0,0,,,
 Q55044,LMU Munich,Q55044_organizational-structure_president.txt,evidence,0,0,0,0,0,0,,
 Q55044,LMU Munich,Q55044_facts-and-figures_lmu-in-rankings.txt,basic,2,1,0,1,0,,4179,5.7
 Q55044,LMU Munich,Q55044_facts-and-figures_lmu-in-rankings.txt,evidence,2,1,0,1,0,2,4779,6.56
-Q447354,Clausthal University of Technology,Q447354_management-administration_presidential-board.txt,basic,0,0,0,0,0,,,
-Q447354,Clausthal University of Technology,Q447354_management-administration_presidential-board.txt,evidence,0,0,0,0,0,0,,
+Q447354,Clausthal University of Technology,Q447354_management-administration_presidential-board.txt,basic,1,1,0,0,0,,3464,14.16
+Q447354,Clausthal University of Technology,Q447354_management-administration_presidential-board.txt,evidence,1,1,0,0,0,1,4769,15.03
 Q447354,Clausthal University of Technology,Q447354_about-us_facts-figures.txt,basic,0,0,0,0,0,,,
 Q447354,Clausthal University of Technology,Q447354_about-us_facts-figures.txt,evidence,0,0,0,0,0,0,,
 Q896116,Karlsruhe University of Arts and Design,Q896116_personen_andreas-vogel.txt,basic,0,0,0,0,0,,,
 Q896116,Karlsruhe University of Arts and Design,Q896116_personen_andreas-vogel.txt,evidence,0,0,0,0,0,0,,
-Q896116,Karlsruhe University of Arts and Design,Q896116_home.txt,basic,0,0,0,0,0,,,
-Q896116,Karlsruhe University of Arts and Design,Q896116_home.txt,evidence,0,0,0,0,0,0,,
+Q896116,Karlsruhe University of Arts and Design,Q896116_home.txt,basic,0,0,0,0,0,,7840,10.01
+Q896116,Karlsruhe University of Arts and Design,Q896116_home.txt,evidence,0,0,0,0,0,0,7894,21.49
 Q1550192,Konrad Wolf Film University of Babelsberg,Q1550192_home.txt,basic,0,0,0,0,0,,,
 Q1550192,Konrad Wolf Film University of Babelsberg,Q1550192_home.txt,evidence,0,0,0,0,0,0,,
 Q1550192,Konrad Wolf Film University of Babelsberg,Q1550192_organisation_praesidium.txt,basic,1,1,0,0,0,,3642,4.24
 Q1550192,Konrad Wolf Film University of Babelsberg,Q1550192_organisation_praesidium.txt,evidence,1,1,0,0,0,1,4509,7.96
 Q622683,University of Graz,Q622683_home.txt,basic,1,0,1,0,0,,2441,19.29
 Q622683,University of Graz,Q622683_home.txt,evidence,1,0,1,0,0,1,2555,4.96
-Q674568,Technical University of Leoben,Q674568_university_university-management.txt,basic,0,0,0,0,0,,,
-Q674568,Technical University of Leoben,Q674568_university_university-management.txt,evidence,0,0,0,0,0,0,,
+Q674568,Technical University of Leoben,Q674568_university_university-management.txt,basic,1,1,0,0,0,,4357,20.92
+Q674568,Technical University of Leoben,Q674568_university_university-management.txt,evidence,1,1,0,0,0,1,5873,37.31
 Q674568,Technical University of Leoben,Q674568_research_international-rankings.txt,basic,0,0,0,0,0,,,
 Q674568,Technical University of Leoben,Q674568_research_international-rankings.txt,evidence,0,0,0,0,0,0,,
 Q689775,Graz University of Technology,Q689775_organisational-structure_rectorate-of-tu-graz.txt,basic,0,0,0,0,0,,,
@@ -91,8 +91,8 @@ Q574571,University of Regensburg,Q574571_flagships_rankings.txt,basic,1,0,0,1,0,
 Q574571,University of Regensburg,Q574571_flagships_rankings.txt,evidence,0,0,0,0,0,0,7817,15.44
 Q574571,University of Regensburg,Q574571_news_18-06-2026_university-of-regensburg-maintains.txt,basic,0,0,0,0,0,,,
 Q574571,University of Regensburg,Q574571_news_18-06-2026_university-of-regensburg-maintains.txt,evidence,0,0,0,0,0,0,,
-Q154804,Leipzig University,Q154804_home.txt,basic,0,0,0,0,0,,,
-Q154804,Leipzig University,Q154804_home.txt,evidence,0,0,0,0,0,0,,
+Q154804,Leipzig University,Q154804_home.txt,basic,0,0,0,0,0,,1925,13.89
+Q154804,Leipzig University,Q154804_home.txt,evidence,0,0,0,0,0,0,2029,13.07
 Q700758,Saarland University,Q700758_about_facts_html.txt,basic,1,0,1,0,0,,4424,4.58
 Q700758,Saarland University,Q700758_about_facts_html.txt,evidence,1,0,1,0,0,1,5178,6.33
 Q700758,Saarland University,Q700758_about_ranking_html.txt,basic,0,0,0,0,0,,6522,4.61
