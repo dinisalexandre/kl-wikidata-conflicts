@@ -53,6 +53,7 @@ ATTEMPTS_FIELDS = [
     "model",
     "status",
     "http_status",
+    "reached_api",
     "tokens_used",
     "latency_s",
     "error",
@@ -178,6 +179,16 @@ def check_quota_guard(now_utc: datetime | None = None) -> None:
         )
 
 
+def _row_reached_api(row: dict) -> bool:
+    """Return True if an attempts.csv row represents a request that reached the API."""
+    val = (row.get("reached_api") or "").strip().lower()
+    if val in ("yes", "true", "1"):
+        return True
+    if val in ("no", "false", "0"):
+        return False
+    return (row.get("status") or "").strip() != "request_error"
+
+
 def log_attempt(
     *,
     page: str,
@@ -187,6 +198,7 @@ def log_attempt(
     model: str,
     status: str,
     http_status: int | str = "",
+    reached_api: bool | None = None,
     tokens_used: int = 0,
     latency_s: float = 0.0,
     error: str = "",
@@ -195,6 +207,7 @@ def log_attempt(
     """Append one attempt record (including failed attempts) to logs/attempts.csv."""
     LOGS_DIR.mkdir(parents=True, exist_ok=True)
     now = now_utc or datetime.now(timezone.utc)
+    reached = (status != "request_error") if reached_api is None else reached_api
     row = {
         "utc_timestamp": now.isoformat(),
         "page": page,
@@ -204,11 +217,26 @@ def log_attempt(
         "model": model,
         "status": status,
         "http_status": http_status,
+        "reached_api": "yes" if reached else "no",
         "tokens_used": tokens_used,
         "latency_s": round(latency_s, 3),
         "error": error[:300].replace("\n", " "),
     }
     with _ATTEMPTS_LOCK:
+        if ATTEMPTS_CSV.exists() and ATTEMPTS_CSV.stat().st_size > 0:
+            with open(ATTEMPTS_CSV, newline="", encoding="utf-8") as f:
+                reader = csv.DictReader(f)
+                existing_fields = reader.fieldnames or []
+                existing_rows = list(reader) if existing_fields != ATTEMPTS_FIELDS else None
+            if existing_rows is not None:
+                with open(ATTEMPTS_CSV, "w", newline="", encoding="utf-8") as f:
+                    writer = csv.DictWriter(f, fieldnames=ATTEMPTS_FIELDS)
+                    writer.writeheader()
+                    for old in existing_rows:
+                        migrated = {k: old.get(k, "") for k in ATTEMPTS_FIELDS}
+                        if not (old.get("reached_api") or "").strip():
+                            migrated["reached_api"] = "yes" if _row_reached_api(old) else "no"
+                        writer.writerow(migrated)
         write_header = not ATTEMPTS_CSV.exists() or ATTEMPTS_CSV.stat().st_size == 0
         with open(ATTEMPTS_CSV, "a", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=ATTEMPTS_FIELDS)
@@ -217,31 +245,53 @@ def log_attempt(
             writer.writerow(row)
 
 
+def get_quota_window(now_utc: datetime | None = None) -> tuple[datetime, datetime]:
+    """Return (window_start_utc, next_reset_utc) for the daily 08:00 UTC quota window."""
+    now = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    today_reset = now.replace(hour=8, minute=0, second=0, microsecond=0)
+    if now >= today_reset:
+        return today_reset, today_reset + timedelta(days=1)
+    return today_reset - timedelta(days=1), today_reset
+
+
 def count_today_attempts(now_utc: datetime | None = None) -> int:
-    """Count HTTP attempts recorded in logs/attempts.csv for today's UTC calendar day."""
+    """Count HTTP attempts in logs/attempts.csv within the current 08:00 UTC quota window."""
     if not ATTEMPTS_CSV.exists():
         return 0
-    today_str = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc).date().isoformat()
+    window_start, next_reset = get_quota_window(now_utc)
     count = 0
     with _ATTEMPTS_LOCK:
         with open(ATTEMPTS_CSV, newline="", encoding="utf-8") as f:
             for row in csv.DictReader(f):
                 ts = (row.get("utc_timestamp") or "").strip()
-                if ts[:10] == today_str:
+                if not ts:
+                    continue
+                try:
+                    dt = datetime.fromisoformat(ts)
+                    if dt.tzinfo is None:
+                        dt = dt.replace(tzinfo=timezone.utc)
+                    else:
+                        dt = dt.astimezone(timezone.utc)
+                except ValueError:
+                    continue
+                if window_start <= dt < next_reset and _row_reached_api(row):
                     count += 1
     return count
 
 
 def check_free_tier_daily_limit(now_utc: datetime | None = None) -> None:
-    """On LLM_TIER=free, refuse to send more than 20 requests per calendar day."""
+    """On LLM_TIER=free, refuse to send more than 20 requests in the current 08:00 UTC window."""
     if get_llm_tier() != "free":
         return
+    window_start, next_reset = get_quota_window(now_utc)
     used = count_today_attempts(now_utc)
     if used >= FREE_TIER_DAILY_LIMIT:
-        today_str = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc).date().isoformat()
+        pt_str = format_portugal_time(next_reset)
         raise DailyQuotaExceededError(
-            f"Free-tier daily limit reached: {used}/{FREE_TIER_DAILY_LIMIT} requests sent on {today_str} "
-            f"(counted in {ATTEMPTS_CSV}). Set LLM_TIER=paid in .env to disable this cap."
+            f"Free-tier daily limit reached: {used}/{FREE_TIER_DAILY_LIMIT} requests sent since "
+            f"{window_start.strftime('%Y-%m-%d %H:%M:%S UTC')} (counted in {ATTEMPTS_CSV}). "
+            f"OK to run again at {pt_str} (UTC: {next_reset.strftime('%Y-%m-%d %H:%M:%S UTC')}). "
+            f"Set LLM_TIER=paid in .env to disable this cap."
         )
 
 
@@ -418,6 +468,7 @@ def call_llm(
                 model=model,
                 status="timeout",
                 http_status="timeout",
+                reached_api=True,
                 latency_s=latency,
                 error=str(exc),
             )
@@ -436,6 +487,7 @@ def call_llm(
                 model=model,
                 status="request_error",
                 http_status="error",
+                reached_api=False,
                 latency_s=latency,
                 error=str(exc),
             )

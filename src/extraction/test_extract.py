@@ -225,6 +225,99 @@ class TestExtractPolicyAndQuotaGuard(unittest.TestCase):
         self.assertEqual(recs, [])
         self.assertEqual(mock_post_paid.call_count, 1)
 
+    def test_free_tier_0800_utc_quota_window_boundary(self) -> None:
+        # 20 attempts at 07:59 UTC belong to the previous window
+        before_reset = datetime(2026, 12, 7, 7, 59, 0, tzinfo=timezone.utc)
+        for i in range(20):
+            extract.log_attempt(
+                page=f"old_{i}.txt",
+                prompt="basic",
+                chunk=1,
+                attempt=1,
+                model="gemini-3.6-flash",
+                status="ok",
+                http_status=200,
+                now_utc=before_reset,
+            )
+
+        # At 07:59:30 UTC it is still blocked
+        self.assertEqual(extract.count_today_attempts(datetime(2026, 12, 7, 7, 59, 30, tzinfo=timezone.utc)), 20)
+        with self.assertRaises(extract.DailyQuotaExceededError):
+            extract.check_free_tier_daily_limit(datetime(2026, 12, 7, 7, 59, 30, tzinfo=timezone.utc))
+
+        # At 08:00:00 UTC the new window starts with 0 used
+        at_reset = datetime(2026, 12, 7, 8, 0, 0, tzinfo=timezone.utc)
+        self.assertEqual(extract.count_today_attempts(at_reset), 0)
+        extract.check_free_tier_daily_limit(at_reset)
+
+        # 20 attempts at 08:15 UTC block later that night and at 07:59 UTC next day, until 08:00 UTC next day
+        in_new_window = datetime(2026, 12, 7, 8, 15, 0, tzinfo=timezone.utc)
+        for i in range(20):
+            extract.log_attempt(
+                page=f"new_{i}.txt",
+                prompt="basic",
+                chunk=1,
+                attempt=1,
+                model="gemini-3.6-flash",
+                status="ok",
+                http_status=200,
+                now_utc=in_new_window,
+            )
+
+        self.assertEqual(extract.count_today_attempts(datetime(2026, 12, 7, 23, 5, 0, tzinfo=timezone.utc)), 20)
+        self.assertEqual(extract.count_today_attempts(datetime(2026, 12, 8, 7, 59, 0, tzinfo=timezone.utc)), 20)
+        with self.assertRaises(extract.DailyQuotaExceededError):
+            extract.check_free_tier_daily_limit(datetime(2026, 12, 8, 7, 59, 0, tzinfo=timezone.utc))
+
+        next_reset = datetime(2026, 12, 8, 8, 0, 0, tzinfo=timezone.utc)
+        self.assertEqual(extract.count_today_attempts(next_reset), 0)
+        extract.check_free_tier_daily_limit(next_reset)
+
+    def test_request_error_logged_as_reached_api_no_and_excluded_from_quota(self) -> None:
+        with patch("requests.post", side_effect=requests.ConnectionError("DNS failed")):
+            with self.assertRaises(requests.ConnectionError):
+                extract.call_llm("prompt", "test_dns", page_name="p.txt", prompt_name="basic", chunk_idx=1)
+
+        rows = self._read_attempts()
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["status"], "request_error")
+        self.assertEqual(rows[0]["reached_api"], "no")
+        self.assertEqual(extract.count_today_attempts(), 0)
+
+        now = datetime.now(timezone.utc)
+        for i in range(19):
+            extract.log_attempt(
+                page=f"ok_{i}.txt",
+                prompt="basic",
+                chunk=1,
+                attempt=1,
+                model="gemini-3.6-flash",
+                status="ok",
+                http_status=200,
+                now_utc=now,
+            )
+        # 19 reached + 1 request_error -> still 19, guard allows
+        self.assertEqual(extract.count_today_attempts(now), 19)
+        extract.check_free_tier_daily_limit(now)
+
+        # 1 timeout counts as reached_api=yes -> 20/20, guard blocks
+        extract.log_attempt(
+            page="to.txt",
+            prompt="basic",
+            chunk=1,
+            attempt=1,
+            model="gemini-3.6-flash",
+            status="timeout",
+            http_status="timeout",
+            reached_api=True,
+            now_utc=now,
+        )
+        rows = self._read_attempts()
+        self.assertEqual(rows[-1]["reached_api"], "yes")
+        self.assertEqual(extract.count_today_attempts(now), 20)
+        with self.assertRaises(extract.DailyQuotaExceededError):
+            extract.check_free_tier_daily_limit(now)
+
     def test_stops_cleanly_after_3_consecutive_failed_runs(self) -> None:
         pages = []
         meta_map = {}
