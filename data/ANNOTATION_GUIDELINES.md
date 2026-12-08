@@ -29,6 +29,11 @@ Rule of thumb: **conflict = same moment, different values. Different moments = o
 - Errors **inside the KG** (e.g. Würzburg lists Wilhelm Röntgen as current rector; Bamberg has a wrong end date): label the triple by comparing page vs. KG as above, and add `KG error` in `notes`. They do not change the rules.
 - Duplicate current statements in the KG (e.g. Darmstadt): count as one value if it is the same person.
 - Two different current values in the KG: compare the page with each; if it matches one -> `same`; add `KG has 2 current values` in `notes`.
+- Rector: the KG has a person **without dates** (treated as current) and the page names a **different** person:
+  if the page gives a **start date** for that person ("since 2021", "from 1 Oct 2026") -> `outdated` (the undated KG statement is treated as older); add `KG undated` in `notes`, and `KG error` if it is clearly wrong (e.g. Würzburg: Röntgen).
+  If the page gives **no date** -> `to_check`.
+- A table with several numbers for one ranking (Germany / Europe / world): use the **world** position and say so in `notes`.
+- The KG value looks like a different quantity (e.g. Heidelberg students = 1107): follow the dates as above and add `KG error` in `notes`.
 - Page older than the KG statement (e.g. a 2014 press release): `to_check` unless you can compare with the KG value valid at that date; explain in `notes`.
 
 ## 4. Other columns

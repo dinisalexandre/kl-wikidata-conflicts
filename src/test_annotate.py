@@ -1,0 +1,70 @@
+import csv
+import sys
+import tempfile
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pytest
+import annotate as an
+
+COLS = ["id", "university_qid", "property", "value", "text_date", "page_date", "page_url", "sentence", "prompt",
+        "kg_value", "kg_start", "B0", "B2", "label"]
+
+
+def queue(tmp):
+    rows = [
+        ["T001", "Q1", "students", "100", "2025", "2026-12-04", "u1", "", "basic", "90", "2021-01-01", "conflict", "outdated", ""],
+        ["T002", "Q1", "students", "100", "2025", "2026-12-04", "u1", "100 students", "evidence", "90", "2021-01-01", "conflict", "outdated", ""],
+        ["T003", "Q2", "rector", "Ana Sá", "", "2026-12-04", "u2", "", "basic", "", "", "new", "new", ""],
+        ["T004", "Q2", "rector", "Ana Sá", "", "2026-12-04", "u2", "Ana Sá, Rector", "evidence", "", "", "new", "new", ""],
+        ["T005", "Q3", "qs_ranking", "61", "2026", "2026-12-04", "u3", "", "basic", "54", "2026-01-01", "conflict", "conflict", ""],
+    ]
+    p = Path(tmp) / "q.csv"
+    with open(p, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.writer(f); w.writerow(COLS); w.writerows(rows)
+    return p
+
+
+def test_make_sheet_is_unique_and_hides_predictions():
+    with tempfile.TemporaryDirectory() as d:
+        q = queue(d); out = Path(d) / "s.csv"
+        n, u, diff = an.make_sheet(q, out)
+        assert (n, u, diff) == (5, 3, 0)
+        rows, fields = an.read_csv(out)
+        assert "B2" not in fields and "B0" not in fields
+        r = [x for x in rows if x["property"] == "students"][0]
+        assert r["sentence"] == "100 students" and r["prompts"] == "basic+evidence"
+
+
+def test_apply_copies_label_to_both_prompts():
+    with tempfile.TemporaryDirectory() as d:
+        q = queue(d); out = Path(d) / "s.csv"
+        an.make_sheet(q, out)
+        rows, fields = an.read_csv(out)
+        for r in rows:
+            r["label"] = {"students": "outdated", "rector": "new", "qs_ranking": "to_check"}[r["property"]]
+        with open(out, "w", newline="", encoding="utf-8-sig") as f:
+            w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(rows)
+        lab = Path(d) / "l.csv"
+        n, k, stale = an.apply_labels(q, [out], lab)
+        assert (n, k, stale) == (5, 5, [])
+        got = {r["id"]: r["label"] for r in an.read_csv(lab)[0]}
+        assert got == {"T001": "outdated", "T002": "outdated", "T003": "new", "T004": "new", "T005": "to_check"}
+
+
+def test_apply_rejects_bad_label_and_reports_stale():
+    with tempfile.TemporaryDirectory() as d:
+        q = queue(d); out = Path(d) / "s.csv"
+        an.make_sheet(q, out)
+        rows, fields = an.read_csv(out)
+        rows[0]["label"] = "outdated "          # trailing space is tolerated
+        rows[1]["label"] = "dunno"
+        with open(out, "w", newline="", encoding="utf-8-sig") as f:
+            w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(rows)
+        with pytest.raises(ValueError):
+            an.apply_labels(q, [out], Path(d) / "l.csv")
+        rows[1]["label"] = ""
+        rows[2]["university_qid"] = "QX"; rows[2]["label"] = "same"     # triple not in the queue
+        with open(out, "w", newline="", encoding="utf-8-sig") as f:
+            w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(rows)
+        n, k, stale = an.apply_labels(q, [out], Path(d) / "l.csv")
+        assert k == 2 and len(stale) == 1
