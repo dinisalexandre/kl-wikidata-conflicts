@@ -1,6 +1,7 @@
 """Annotation helper: one row per UNIQUE triple, without model predictions (B0/B2), so annotators are not biased.
 
   1) make:   python src\\annotate.py make data\\annotations\\queue_dinis.csv --out data\\annotations\\sheet.csv
+     (second batch, after the queue grew: add  --exclude data\\annotations\\sheet.csv  and a new --out, e.g. sheet2.csv)
   2) fill the 'label' column (and 'notes', 'annotator') of the sheet
   3) apply:  python src\\annotate.py apply data\\annotations\\queue_dinis.csv data\\annotations\\sheet.csv --out data\\annotations\\queue_labelled.csv
 
@@ -31,13 +32,22 @@ def read_csv(path):
         return list(rd), rd.fieldnames
 
 
-def make_sheet(queue_path, out_path):
+def make_sheet(queue_path, out_path, exclude_path=None):
+    """One row per unique triple. With exclude_path (an earlier sheet), only NEW triples are listed and
+    the uids continue after the last uid of that sheet, so earlier labels keep matching."""
     rows, _ = read_csv(queue_path)
+    done, start = set(), 1
+    if exclude_path:
+        old = read_csv(exclude_path)[0]
+        done = {_key(r) for r in old}
+        nums = [int(r["uid"][1:]) for r in old if r["uid"][1:].isdigit()]
+        start = max(nums) + 1 if nums else 1
     groups = defaultdict(list)
     for r in rows:
-        groups[_key(r)].append(r)
+        if _key(r) not in done:
+            groups[_key(r)].append(r)
     out, differ = [], 0
-    for i, key in enumerate(sorted(groups), 1):
+    for i, key in enumerate(sorted(groups), start):
         g = groups[key]
         dates = sorted({r.get("text_date", "") for r in g if r.get("text_date", "")})
         differ += len(dates) > 1
@@ -124,6 +134,7 @@ def main():
     m = sub.add_parser("make")
     m.add_argument("queue")
     m.add_argument("--out", default="data/annotations/sheet.csv")
+    m.add_argument("--exclude", help="earlier sheet: list only triples that are not in it (uids continue)")
     fl = sub.add_parser("fill")
     fl.add_argument("sheet")
     fl.add_argument("labels")
@@ -136,7 +147,7 @@ def main():
     a.add_argument("--label-col", default="label")
     args = ap.parse_args()
     if args.cmd == "make":
-        n, u, d = make_sheet(args.queue, args.out)
+        n, u, d = make_sheet(args.queue, args.out, args.exclude)
         print(f"{n} queue rows -> {u} unique triples -> {args.out}")
         if d:
             print(f"WARNING: {d} triples have different text_date between prompts; check them.")

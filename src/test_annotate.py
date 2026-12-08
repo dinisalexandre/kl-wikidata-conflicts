@@ -95,3 +95,32 @@ def test_fill_rejects_placeholder_and_unknown_uid():
         with pytest.raises(ValueError) as e:
             an.fill_sheet(sheet, lab, Path(d) / "o.csv")
         assert "CHECK" in str(e.value) and "U999" in str(e.value)
+
+
+def test_make_second_batch_keeps_uids_and_lists_only_new():
+    with tempfile.TemporaryDirectory() as d:
+        q = queue(d); s1 = Path(d) / "s1.csv"
+        an.make_sheet(q, s1)
+        first = {r["uid"]: (r["university_qid"], r["property"], r["value"]) for r in an.read_csv(s1)[0]}
+        # the queue grows: one new triple that sorts BEFORE the others
+        rows, fields = an.read_csv(q)
+        new = dict(rows[0]); new.update({"id": "T006", "university_qid": "Q0", "value": "7", "property": "students"})
+        rows.append(new)
+        q2 = Path(d) / "q2.csv"
+        with open(q2, "w", newline="", encoding="utf-8-sig") as f:
+            w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(rows)
+        s2 = Path(d) / "s2.csv"
+        n, u, diff = an.make_sheet(q2, s2, exclude_path=s1)
+        assert u == 1
+        r2 = an.read_csv(s2)[0]
+        assert r2[0]["uid"] == "U004" and r2[0]["university_qid"] == "Q0"
+        assert "U004" not in first
+        # labels of both batches apply to the grown queue
+        for sheet, lab in ((s1, "outdated"), (s2, "new")):
+            rr, ff = an.read_csv(sheet)
+            for x in rr:
+                x["label"] = lab
+            with open(sheet, "w", newline="", encoding="utf-8-sig") as f:
+                w = csv.DictWriter(f, fieldnames=ff); w.writeheader(); w.writerows(rr)
+        n, k, stale = an.apply_labels(q2, [s1, s2], Path(d) / "l.csv")
+        assert (n, k, stale) == (6, 6, [])
