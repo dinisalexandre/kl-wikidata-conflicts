@@ -68,3 +68,30 @@ def test_apply_rejects_bad_label_and_reports_stale():
             w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(rows)
         n, k, stale = an.apply_labels(q, [out], Path(d) / "l.csv")
         assert k == 2 and len(stale) == 1
+
+
+def test_fill_from_text_file_with_either_delimiter():
+    with tempfile.TemporaryDirectory() as d:
+        q = queue(d); sheet = Path(d) / "s.csv"
+        an.make_sheet(q, sheet)
+        uids = [r["uid"] for r in an.read_csv(sheet)[0]]
+        for delim in (",", ";"):
+            lab = Path(d) / "l.txt"
+            lab.write_text(f"uid{delim}label{delim}notes\n{uids[0]}{delim}outdated{delim}approximate\n{uids[1]}{delim}new{delim}\n", encoding="utf-8")
+            out = Path(d) / "o.csv"
+            n, k, missing = an.fill_sheet(sheet, lab, out, "dinis")
+            assert (n, k, missing) == (3, 2, [uids[2]])
+            rows = an.read_csv(out)[0]
+            assert rows[0]["label"] == "outdated" and rows[0]["notes"] == "approximate" and rows[0]["annotator"] == "dinis"
+            assert rows[2]["label"] == ""
+
+
+def test_fill_rejects_placeholder_and_unknown_uid():
+    with tempfile.TemporaryDirectory() as d:
+        q = queue(d); sheet = Path(d) / "s.csv"
+        an.make_sheet(q, sheet)
+        lab = Path(d) / "l.txt"
+        lab.write_text("uid,label,notes\nU001,CHECK,\nU999,same,\n", encoding="utf-8")
+        with pytest.raises(ValueError) as e:
+            an.fill_sheet(sheet, lab, Path(d) / "o.csv")
+        assert "CHECK" in str(e.value) and "U999" in str(e.value)
