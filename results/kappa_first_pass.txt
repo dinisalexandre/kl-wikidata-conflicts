@@ -1,0 +1,26 @@
+﻿triples labelled by both: 27
+po (observed agreement) = 0.185   pe (by chance) = 0.192   kappa = -0.008
+disagreements: 22
+  U002 86 | A=to_check B=same | notes A: no QS edition; 86 = world rank | notes B: -
+  U003 32178 | A=to_check B=outdated | notes A: no year; KG error (1107) | notes B: "32
+  U004 31318 | A=outdated B=same | notes A: - | notes B: -
+  U005 500 | A=outdated B=to_check | notes A: - | notes B: i found no such information of the page
+  U006 Andreas Marx | A=new B=to_check | notes A: - | notes B: no year in the sheet
+  U007 Susanne St³rmer | A=new B=to_check | notes A: - | notes B: page gives 404
+  U008 Paul Pauli | A=outdated B=same | notes A: KG undated; KG error | notes B: -
+  U009 25000 | A=outdated B=same | notes A: approximate | notes B: -
+  U010 Susanne Menzel-Riedl | A=outdated B=to_check | notes A: start date on https://www.uni-muenster.de/Rektorat/en/rektorin.html; KG undated | notes B: sheet did not have a year
+  U011 41217 | A=outdated B=same | notes A: - | notes B: -
+  U012 43055 | A=outdated B=same | notes A: - | notes B: -
+  U013 24437 | A=outdated B=to_check | notes A: - | notes B: link brings you to 404 and couldn't find the data
+  U014 61 | A=conflict B=to_check | notes A: - | notes B: link to 404 and couln't find the data
+  U015 Matthias H. Tsch÷p | A=new B=same | notes A: - | notes B: -
+  U016 696 | A=outdated B=to_check | notes A: - | notes B: link to 404 and couldn't find the data
+  U017 Udo Hebel | A=same B=to_check | notes A: - | notes B: link to 404 and couldn't find the data
+  U018 30000 | A=outdated B=to_check | notes A: approximate | notes B: link to 404 and couldn't find the data
+  U019 27262 | A=outdated B=same | notes A: - | notes B: -
+  U020 409 | A=outdated B=same | notes A: - | notes B: -
+  U021 13529 | A=outdated B=same | notes A: - | notes B: -
+  U025 Sylvia Schattauer | A=new B=to_check | notes A: - | notes B: link to 404 and couldn't find the data
+  U027 Kai Fischbach | A=same B=to_check | notes A: - | notes B: link to 404 and couldn't find the data
+Keep these first-pass labels for the kappa you report; discuss the disagreements only afterwards.
