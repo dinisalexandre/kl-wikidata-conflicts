@@ -24,7 +24,7 @@ Q54096,University of Cologne,Q54096_university_at-a-glance.txt,evidence,0,0,0,0,
 Q54096,University of Cologne,Q54096_rankings__awards_index_eng_html.txt,basic,0,0,0,0,0,,2413,20.47
 Q54096,University of Cologne,Q54096_rankings__awards_index_eng_html.txt,evidence,0,0,0,0,0,0,2472,77.57
 Q707272,University of Bamberg,Q707272_president.txt,basic,1,1,0,0,0,,2190,50.03
-Q707272,University of Bamberg,Q707272_president.txt,evidence,0,0,0,0,0,0,0,0.92
+Q707272,University of Bamberg,Q707272_president.txt,evidence,1,1,0,0,0,1,3307,10.51
 Q707272,University of Bamberg,Q707272_university.txt,basic,0,0,0,0,0,,,
 Q707272,University of Bamberg,Q707272_university.txt,evidence,0,0,0,0,0,0,,
 Q168426,University of Münster,Q168426_rektorat_index_shtml.txt,basic,1,1,0,0,0,,2773,3.2

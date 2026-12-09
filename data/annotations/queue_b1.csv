@@ -1,0 +1,53 @@
+﻿id,B1,B1_confidence,B1_reason
+T001,same,0.9500,The extracted value is a spelling variation (ß vs ss) of the name stored in the Knowledge Graph.
+T002,same,0.9500,"The extracted value matches the Knowledge Graph entry, differing only by standard German character transliteration."
+T003,conflict,0.9000,The extracted QS ranking differs from the Knowledge Graph value for the same period without a clear temporal explanation.
+T004,conflict,0.9000,The evidence sentence reports a QS ranking of 86 which directly contradicts the Knowledge Graph ranking of 80.
+T005,outdated,0.9500,The page provides current student figures whereas the Knowledge Graph value dates back to 2021.
+T006,outdated,0.9500,The evidence sentence provides a more recent student count than the 2021 figure recorded in the Knowledge Graph.
+T007,outdated,0.9500,"The page gives a student count from December 2025, updating the older 2021 Knowledge Graph record."
+T008,outdated,0.9500,"The evidence sentence specifies student figures from December 2025, which supersedes the 2021 Knowledge Graph entry."
+T009,outdated,0.9500,"The page reports the 2027 QS ranking, which updates the 2026 ranking stored in the Knowledge Graph."
+T010,outdated,0.9500,"The text explicitly refers to the QS WUR 2027 ranking, making the 2026 Knowledge Graph entry outdated."
+T011,new,0.9800,"The Knowledge Graph contains no current rector value, and the page provides one."
+T012,new,0.9800,"The Knowledge Graph lacks a value for rector, which is supplied by the extracted evidence sentence."
+T013,new,0.9800,"The Knowledge Graph has no rector entry for this university, so the page value is new."
+T014,new,0.9800,The extracted rector name provides a new fact as the Knowledge Graph entry is currently empty.
+T015,outdated,0.9200,The Knowledge Graph contains a historical rector while the page reflects a rector serving from 2021 onward.
+T016,outdated,0.9200,"The evidence text details Paul Pauli's tenure starting in 2021, superseding the ancient/historical rector stored in the Knowledge Graph."
+T017,outdated,0.9500,"The page reports student numbers for the 2025/26 academic year, updating the 2021 Knowledge Graph value."
+T018,outdated,0.9500,"The text confirms student numbers for winter semester 2025/26, rendering the 2021 Knowledge Graph figure outdated."
+T019,outdated,0.9500,The extracted student count for winter semester 2025/26 updates the older 2021 KG entry.
+T020,outdated,0.9500,"The evidence sentence confirms a student count for 2025/26, updating the 2021 KG entry."
+T021,conflict,0.9000,The extracted rector differs from the KG value and the discrepancy is not attributable to a clear temporal update.
+T022,conflict,0.9000,The extracted rector differs from the KG value and cannot be resolved by dates.
+T023,outdated,0.9500,The extracted student count for 2026/27 is more recent than the KG data from 2021.
+T024,outdated,0.9500,The extracted student count for 2026/27 updates the older KG value from 2021.
+T025,outdated,0.9500,The extracted student count for 2025/26 is more recent than the 2021 KG value.
+T026,outdated,0.9500,The page provides a newer student figure for winter semester 2025/26 compared to the 2021 KG figure.
+T027,same,0.9500,The extracted rector matches the current KG value.
+T028,same,0.9500,The extracted rector in the sentence matches the current KG value.
+T029,same,0.9500,The extracted rector matches the current KG value.
+T030,same,0.9500,The extracted rector matches the current KG value.
+T031,new,0.9500,"The KG currently has no value for rector, so the extracted value is new."
+T032,new,0.9500,"The KG currently has no rector value, so the extracted rector is new."
+T033,new,0.9500,"The KG lacks a rector value, so the extracted value is new."
+T034,conflict,0.9500,Both sources refer to the 2026 ranking year but report different QS ranking values.
+T035,new,0.9500,"The KG lacks a value for rector, so the page provides a new entry."
+T036,conflict,0.9500,Both the page sentence and KG entry refer to 2026 but state conflicting rank positions.
+T037,same,1.0000,The extracted rector matches the current value in the knowledge graph.
+T038,same,1.0000,The extracted rector matches the current value in the knowledge graph.
+T039,outdated,0.9500,The page provides a 2027 QS ranking which is more recent than the knowledge graph's 2015 ranking.
+T040,outdated,0.9500,"The page provides student enrollment figures for the 2025/2026 winter semester, updating the knowledge graph's 2018 value."
+T041,outdated,0.9500,"The page provides student enrollment figures for the 2025/2026 winter semester, updating the knowledge graph's 2018 value."
+T042,same,1.0000,The extracted rector and start date match the current value in the knowledge graph.
+T043,same,1.0000,The extracted rector matches the current value in the knowledge graph.
+T044,outdated,0.9500,"The page provides student count data from 2025, which is more recent than the knowledge graph's 2017 figure."
+T045,outdated,0.9500,"The page provides student count data from 2025, which is more recent than the knowledge graph's 2017 figure."
+T046,outdated,0.9500,"The page contains student count data from end of 2025, superseding the knowledge graph's 2017 entry."
+T047,outdated,0.9500,"The page specifies the 2027 QS ranking, updating the knowledge graph's 2026 entry."
+T048,outdated,0.9500,"The page contains student count data from end of 2025, superseding the knowledge graph's 2017 entry."
+T049,outdated,0.9500,"The page specifies the 2027 QS ranking, updating the knowledge graph's 2026 entry."
+T050,conflict,0.9000,The extracted value differs from the knowledge graph value for the exact same reference date.
+T051,conflict,0.9000,The extracted value differs from the knowledge graph value for the exact same reference date.
+T052,same,1.0000,The extracted rector and start date match the current knowledge graph entry.

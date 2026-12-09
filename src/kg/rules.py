@@ -22,8 +22,9 @@ TITLE_TOKENS = {"prof", "dr", "univ", "mag", "ing", "dipl", "rer", "nat", "phd",
 
 def norm(s):
     if s is None: return ""
-    s = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode()
-    return " ".join(s.casefold().replace(".", " ").split())
+    s = str(s).casefold()          # ß -> ss, before the accents are stripped
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
+    return " ".join(s.replace(".", " ").split())
 
 
 @dataclass

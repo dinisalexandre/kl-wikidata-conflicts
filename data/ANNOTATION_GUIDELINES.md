@@ -32,6 +32,7 @@ Rule of thumb: **conflict = same moment, different values. Different moments = o
 - Rector: the KG has a person **without dates** (treated as current) and the page names a **different** person:
   if the page gives a **start date** for that person ("since 2021", "from 1 Oct 2026") -> `outdated` (the undated KG statement is treated as older); add `KG undated` in `notes`, and `KG error` if it is clearly wrong (e.g. Würzburg: Röntgen).
   If the page gives **no date** -> `to_check`.
+- The date needed to decide is **not on the page_url but on another official page of the same university** (e.g. the page of the rector with her start date): you may use it; write its URL in `notes`. Never use non-official sources.
 - A table with several numbers for one ranking (Germany / Europe / world): use the **world** position and say so in `notes`.
 - The KG value looks like a different quantity (e.g. Heidelberg students = 1107): follow the dates as above and add `KG error` in `notes`.
 - Page older than the KG statement (e.g. a 2014 press release): `to_check` unless you can compare with the KG value valid at that date; explain in `notes`.

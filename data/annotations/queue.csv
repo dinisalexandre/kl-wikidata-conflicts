@@ -1,12 +1,12 @@
 ﻿id,university_qid,property,value,text_date,page_date,page_url,sentence,prompt,kg_value,kg_start,B0,B2,property,value_comparison,kg_has_current,kg_has_dates,duplicate_current,time_gap,text_date_known,evidence_valid,link_reliable,label
-T001,Q1476364,rector,Annemarie Weißenbacher,,2026-12-04,https://www.pmu.ac.at/en/about-the-pmu/university/presidents-office,,basic,Annemarie Weissenbacher,2026-01-01,conflict,outdated,rector,different,yes,yes,yes,newer_le_1y,no,na,yes,
+T001,Q1476364,rector,Annemarie Weißenbacher,,2026-12-04,https://www.pmu.ac.at/en/about-the-pmu/university/presidents-office,,basic,Annemarie Weissenbacher,2026-01-01,same,same,rector,same,yes,yes,yes,newer_le_1y,no,na,yes,
 T002,Q1476364,rector,Annemarie Weißenbacher,,2026-12-04,https://www.pmu.ac.at/en/about-the-pmu/university/presidents-office,"President
 Assoc.-Prof.
 in
 Dr.
 in
 Annemarie Weißenbacher, DPhil, MSc
-President",evidence,Annemarie Weissenbacher,2026-01-01,conflict,outdated,rector,different,yes,yes,yes,newer_le_1y,no,yes,yes,
+President",evidence,Annemarie Weissenbacher,2026-01-01,same,same,rector,same,yes,yes,yes,newer_le_1y,no,yes,yes,
 T003,Q151510,qs_ranking,86,,2026-12-04,https://www.uni-heidelberg.de/en/research/research-profile/heidelberg-university-in-international-comparison,,basic,80,2026-01-01,conflict,conflict,qs_ranking,different,yes,yes,no,unknown,no,na,yes,
 T004,Q151510,qs_ranking,86,,2026-12-04,https://www.uni-heidelberg.de/en/research/research-profile/heidelberg-university-in-international-comparison,"QS World University Ranking
 3
@@ -65,3 +65,4 @@ Rank 409",evidence,427,2026-01-01,conflict,outdated,qs_ranking,different,yes,yes
 T050,Q700758,students,16300,30.11.2025,2026-12-04,https://www.uni-saarland.de/en/university/about/facts.html,,basic,16250,2025-11-30,same,same,students,same,yes,yes,no,page_not_newer,yes,na,yes,
 T051,Q700758,students,16300,30.11.2025,2026-12-04,https://www.uni-saarland.de/en/university/about/facts.html,"about 16,300 students",evidence,16250,2025-11-30,same,same,students,same,yes,yes,no,page_not_newer,yes,yes,yes,
 T052,Q707272,rector,Kai Fischbach,"October 1, 2020",2026-12-04,https://www.uni-bamberg.de/en/president/,,basic,Kai Fischbach,2020-10-01,same,same,rector,same,yes,yes,no,page_not_newer,yes,na,yes,
+T053,Q707272,rector,Kai Fischbach,2020-10-01,2026-12-04,https://www.uni-bamberg.de/en/president/,"Kai Fischbach has been President of the University of Bamberg since October 1, 2020.",evidence,Kai Fischbach,2020-10-01,same,same,rector,same,yes,yes,no,page_not_newer,yes,yes,yes,

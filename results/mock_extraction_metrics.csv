@@ -1,0 +1,9 @@
+prompt,property,n_extracted,n_unique_norm,n_duplicates,n_correct,precision_pct,precision_ci95_low,precision_ci95_high,n_evidence_valid,n_evidence_eval,evidence_supported_pct,evidence_ci95,n_same_in_kg,n_new_or_outdated,n_new_correct
+basic,ALL,27,27,0,24,88.9,77.8,100.0,NA,NA,NA,NA,7,4,4
+basic,rector,12,12,0,10,83.3,58.3,100.0,NA,NA,NA,NA,6,4,4
+basic,students,10,10,0,10,100.0,100.0,100.0,NA,NA,NA,NA,1,0,0
+basic,qs_ranking,5,5,0,4,80.0,40.0,100.0,NA,NA,NA,NA,0,0,0
+evidence,ALL,26,26,0,24,92.3,80.8,100.0,23,26,88.5,"[73.1, 100.0]",7,4,4
+evidence,rector,12,12,0,10,83.3,58.3,100.0,11,12,91.7,"[75.0, 100.0]",6,4,4
+evidence,students,10,10,0,10,100.0,100.0,100.0,8,10,80.0,"[50.0, 100.0]",1,0,0
+evidence,qs_ranking,4,4,0,4,100.0,100.0,100.0,4,4,100.0,"[100.0, 100.0]",0,0,0

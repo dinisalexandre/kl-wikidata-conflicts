@@ -54,6 +54,10 @@ def test_rector_same_and_new():
     kg = KGState("Tanja Brühl", date(2019, 10, 1), 1)
     assert classify_rules(features(kg, Triple("Prof. Dr. Tanja Brühl", None, date(2026, 11, 28)), "rector")) == "same"
     assert classify_rules(features(KGState(None, None, 0), Triple("Andreas Marx", None, date(2026, 11, 28)), "rector")) == "new"
+    
+def test_norm_eszett():
+    from rules import norm
+    assert norm("Annemarie Weißenbacher") == norm("Annemarie Weissenbacher")
 
 if __name__ == "__main__":
     for n, fn in list(globals().items()):

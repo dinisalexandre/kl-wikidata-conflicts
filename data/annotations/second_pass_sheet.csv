@@ -1,0 +1,42 @@
+﻿uid,university_qid,property,value,page_url,sentence,prompts,value_correct,evidence_valid,notes
+U001,Q1476364,rector,Annemarie Weißenbacher,https://www.pmu.ac.at/en/about-the-pmu/university/presidents-office,"President
+Assoc.-Prof.
+in
+Dr.
+in
+Annemarie Weißenbacher, DPhil, MSc
+President",basic+evidence,,,
+U002,Q151510,qs_ranking,86,https://www.uni-heidelberg.de/en/research/research-profile/heidelberg-university-in-international-comparison,"QS World University Ranking
+3
+30
+86",basic+evidence,,,
+U003,Q151510,students,32178,https://www.uni-heidelberg.de/en/university/facts-figures,"32,178 Students",basic+evidence,,,
+U004,Q152171,students,31318,https://www.uni-bonn.de/en/university/about-the-university/facts-and-figures,"31,318 students (of which about 5,285 are from abroad)",basic+evidence,,,
+U005,Q153012,qs_ranking,500,https://www.uni-potsdam.de/en/explore-the-up/up-at-a-glance/rankings,The University of Potsdam is currently ranked in place 500 (QS WUR 2027) .,basic+evidence,,,
+U006,Q154561,rector,Andreas Marx,https://www.uni-jena.de/en/2405/executive-board,"President
+Prof. Dr Andreas Marx",basic+evidence,,,
+U007,Q1550192,rector,Susanne Stürmer,https://www.filmuniversitaet.de/ueber-uns/die-filmuniversitaet/organisation/praesidium,Dr. Susanne Stürmer,basic+evidence,,,
+U008,Q161976,rector,Paul Pauli,https://www.uni-wuerzburg.de/en/news-and-events/news/detail/news/uni-wuerzburg-neuer-praesident/,"On Monday, 9 November 2026, the University Council elected him unanimously to succeed Paul Pauli, who has held the position since 2021.",basic+evidence,,,
+U009,Q161976,students,25000,https://www.uni-wuerzburg.de/en/university/facts-and-figures/,"About 25,000 students in the winter semester 2025/26,",basic+evidence,,,
+U010,Q168426,rector,Susanne Menzel-Riedl,https://www.uni-muenster.de/Rektorat/en/index.shtml,"Prof. Dr.
+Susanne
+Menzel-Riedl
+Rector",basic+evidence,,,
+U011,Q168426,students,41217,https://www.uni-muenster.de/profil/en/zahlen.shtml,"41,217 students",basic+evidence,,,
+U012,Q273263,students,43055,https://www.rwth-aachen.de/cms/root/wir/Profil/~enw/Daten-Fakten/lidx/1/,"43,055 students in the winter semester of 2026/27",basic+evidence,,,
+U013,Q310695,students,24437,https://www.tu-darmstadt.de/universitaet/index.en.jsp,24.437 students (of which are 33% women and 28% foreign students),basic+evidence,,,
+U014,Q317032,rector,Anja Steinbeck,https://www.hhu.de/en/about-hhu/organisation-and-bodies/rectorate,"From left: Prof. Dr. Martin Mauve, Vice President for Digitization and Scientific Infrastructure; Prof. Dr. Heidrun Dorgeloh, Vice President for University Culture and International Relations; Prof. Dr. Axel Görlitz, Vice President for Quality in Studies and Teaching; President Prof. Dr. Anja Steinbeck; Prof. Dr. mult. Andrea Icks, Vice President for Research and Transfer; Chancellor Dr. Martin Goch.",basic+evidence,,,
+U015,Q32120,rector,Claudia Becker,https://www.rektorat.uni-halle.de/?lang=en,"Diesem gehören in der Amtszeit 2026 bis 2030 die Rektorin Prof. Dr. Claudia Becker als Vorsitzende, die Prorektorin Prof. Dr. Rebecca Waldecker, der Prorektor Prof. Dr. Pablo Pirnay-Dummer und der Prorektor Prof. Dr. Stefan Sackmann sowie der Kanzler Alfred Funk an.",basic+evidence,,,
+U016,Q447354,rector,Sylvia Schattauer,https://www.tu-clausthal.de/en/university/management-administration/presidential-board,Dr.-Ing. Sylvia Schattauer,basic+evidence,,,
+U017,Q55044,qs_ranking,61,https://www.lmu.de/en/about-lmu/lmu-at-a-glance/facts-and-figures/lmu-in-rankings/,#61 globally,basic+evidence,,,
+U018,Q55044,rector,Matthias H. Tschöp,https://www.lmu.de/en/about-lmu/lmu-at-a-glance/facts-and-figures/lmu-in-rankings/,"Matthias H. Tschöp, President of LMU",basic+evidence,,,
+U019,Q574571,qs_ranking,696,https://www.uni-regensburg.de/en/research/flagships/rankings,,basic,,,
+U020,Q574571,rector,Udo Hebel,https://www.uni-regensburg.de/en/university/executive-board/president,The President of the University of Regensburg Professor Dr. Udo Hebel is the tenth President of the University of Regensburg.,basic+evidence,,,
+U021,Q622683,students,30000,https://rektorat.uni-graz.at/en/,More than 30.000 students in the winter semester 2025/2026,basic+evidence,,,
+U022,Q674568,rector,Peter Moser,https://www.unileoben.ac.at/en/university/university-management/,"from left to right: Vice-Rector Dr. Manuela Raith, MBA, Vice-Rector Univ.-Prof. Dipl.-Ing. Dr.techn. Thomas Prohaska, Rector Univ.-Prof. Dipl.-Ing. Dr.mont. Dr.-Ing.E.h. Dr.h.c. mult. Peter Moser, Vice-Rector Univ.-Prof. Dipl.-Ing. Dr.mont. Helmut Antrekowitsch, Vice-Rector Assoz.Prof. Mag. et Dr.rer.soc.oec. Christina Holweg. Photo: © TU Leoben/Tauderer",basic+evidence,,,
+U023,Q689400,students,27262,https://www.tuwien.at/en/tu-wien/about-tu-wien/facts-and-figures,"Students | In the winter semester of 2025, 27,262 active students are enrolled at TU Wien (as of 02 January 2026).",basic+evidence,,,
+U024,Q689775,qs_ranking,409,https://www.tugraz.at/en/tu-graz/university/tu-graz-at-a-glance/tu-graz-at-a-glance,"QS World University Rankings 2027
+Rank 409",basic+evidence,,,
+U025,Q689775,students,13529,https://www.tugraz.at/en/tu-graz/university/tu-graz-at-a-glance/tu-graz-at-a-glance,"13,529 students total",basic+evidence,,,
+U026,Q700758,students,16300,https://www.uni-saarland.de/en/university/about/facts.html,"about 16,300 students",basic+evidence,,,
+U027,Q707272,rector,Kai Fischbach,https://www.uni-bamberg.de/en/president/,"Kai Fischbach has been President of the University of Bamberg since October 1, 2020.",basic+evidence,,,
