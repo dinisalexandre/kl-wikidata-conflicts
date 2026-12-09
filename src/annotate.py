@@ -206,7 +206,7 @@ def main():
             print(f"labelled by only one: A {len(r['only_a'])}, B {len(r['only_b'])}")
         print(f"disagreements: {len(r['disagreements'])}")
         for u, la, lb, na, nb, key in r["disagreements"]:
-            print(f"  {u} {key[0]} {key[1]} {key[2]} | A={la} B={lb} | notes A: {na or '-'} | notes B: {nb or '-'}")
+            print(f"  {u} {key} | A={la} B={lb} | notes A: {na or '-'} | notes B: {nb or '-'}")
         print("Keep these first-pass labels for the kappa you report; discuss the disagreements only afterwards.")
     elif args.cmd == "fill":
         try:
