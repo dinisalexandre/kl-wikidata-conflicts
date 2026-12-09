@@ -8,6 +8,9 @@
   (alternative to editing the sheet in Excel) fill from a small text file "uid,label,notes" (no Excel needed):
      python src\\annotate.py fill data\\annotations\\sheet.csv data\\annotations\\labels_dinis.txt --annotator dinis --out data\\annotations\\sheet_dinis.csv
 
+  agreement between two annotators (Cohen's kappa), from their filled sheets:
+     python src\\annotate.py kappa --a data\\annotations\\sheet_dinis.csv data\\annotations\\sheet2_dinis.csv --b data\\annotations\\sheet_elizabeth.csv data\\annotations\\sheet2_elizabeth.csv
+
 Rows of the queue with the same (university_qid, property, value) share one label (the label depends on the page
 and the KG, not on the prompt).
 """
@@ -128,6 +131,44 @@ def fill_sheet(sheet_path, labels_path, out_path, annotator=""):
     return len(rows), len(labels), sorted(uids - set(labels))
 
 
+def cohen_kappa(a, b):
+    """po = observed agreement, pe = expected by chance, kappa = (po - pe) / (1 - pe)."""
+    n = len(a)
+    cats = sorted(set(a) | set(b))
+    po = sum(x == y for x, y in zip(a, b)) / n
+    pe = sum((a.count(c) / n) * (b.count(c) / n) for c in cats)
+    kappa = (po - pe) / (1 - pe) if pe < 1 else float("nan")
+    return po, pe, kappa
+
+
+def compare_sheets(a_paths, b_paths):
+    """Compare two annotators on the triples that both labelled (same uid, same triple)."""
+    def load(paths):
+        d = {}
+        for p in paths:
+            for r in read_csv(p)[0]:
+                lab = (r.get("label") or "").strip()
+                if not lab:
+                    continue
+                if lab not in LABELS:
+                    raise ValueError(f"invalid label in {p}: {r['uid']}={lab!r}")
+                d[r["uid"]] = (lab, (r.get("notes") or "").strip(), _key(r))
+        return d
+    A, B = load(a_paths), load(b_paths)
+    common = sorted(set(A) & set(B))
+    for u in common:
+        if A[u][2] != B[u][2]:
+            raise ValueError(f"{u} is a different triple in the two files; both must come from the same sheet.csv/sheet2.csv")
+    if not common:
+        raise ValueError("no triple labelled by both annotators")
+    la = [A[u][0] for u in common]
+    lb = [B[u][0] for u in common]
+    po, pe, kappa = cohen_kappa(la, lb)
+    dis = [(u, A[u][0], B[u][0], A[u][1], B[u][1], A[u][2][2]) for u in common if A[u][0] != B[u][0]]
+    return {"n": len(common), "po": po, "pe": pe, "kappa": kappa, "disagreements": dis,
+            "only_a": sorted(set(A) - set(B)), "only_b": sorted(set(B) - set(A))}
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -135,6 +176,9 @@ def main():
     m.add_argument("queue")
     m.add_argument("--out", default="data/annotations/sheet.csv")
     m.add_argument("--exclude", help="earlier sheet: list only triples that are not in it (uids continue)")
+    kp = sub.add_parser("kappa")
+    kp.add_argument("--a", nargs="+", required=True, help="annotator A sheets (filled)")
+    kp.add_argument("--b", nargs="+", required=True, help="annotator B sheets (filled)")
     fl = sub.add_parser("fill")
     fl.add_argument("sheet")
     fl.add_argument("labels")
@@ -151,6 +195,19 @@ def main():
         print(f"{n} queue rows -> {u} unique triples -> {args.out}")
         if d:
             print(f"WARNING: {d} triples have different text_date between prompts; check them.")
+    elif args.cmd == "kappa":
+        try:
+            r = compare_sheets(args.a, args.b)
+        except ValueError as e:
+            sys.exit(str(e))
+        print(f"triples labelled by both: {r['n']}")
+        print(f"po (observed agreement) = {r['po']:.3f}   pe (by chance) = {r['pe']:.3f}   kappa = {r['kappa']:.3f}")
+        if r["only_a"] or r["only_b"]:
+            print(f"labelled by only one: A {len(r['only_a'])}, B {len(r['only_b'])}")
+        print(f"disagreements: {len(r['disagreements'])}")
+        for u, la, lb, na, nb, key in r["disagreements"]:
+            print(f"  {u} {key[0]} {key[1]} {key[2]} | A={la} B={lb} | notes A: {na or '-'} | notes B: {nb or '-'}")
+        print("Keep these first-pass labels for the kappa you report; discuss the disagreements only afterwards.")
     elif args.cmd == "fill":
         try:
             n, k, missing = fill_sheet(args.sheet, args.labels, args.out, args.annotator)

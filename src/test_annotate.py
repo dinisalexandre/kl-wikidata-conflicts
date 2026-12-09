@@ -124,3 +124,38 @@ def test_make_second_batch_keeps_uids_and_lists_only_new():
                 w = csv.DictWriter(f, fieldnames=ff); w.writeheader(); w.writerows(rr)
         n, k, stale = an.apply_labels(q2, [s1, s2], Path(d) / "l.csv")
         assert (n, k, stale) == (6, 6, [])
+
+
+def test_cohen_kappa_hand_computed():
+    a = ["same", "same", "new", "outdated"]
+    b = ["same", "new", "new", "outdated"]
+    po, pe, k = an.cohen_kappa(a, b)
+    assert po == 0.75
+    # chance agreement: same .5*.25 + new .25*.5 + outdated .25*.25 = .3125
+    assert pe == pytest.approx(0.3125)
+    assert k == pytest.approx((0.75 - 0.3125) / (1 - 0.3125))
+
+
+def test_compare_sheets_lists_disagreements_and_checks_same_triples():
+    with tempfile.TemporaryDirectory() as d:
+        q = queue(d); sheet = Path(d) / "s.csv"
+        an.make_sheet(q, sheet)
+        uids = [r["uid"] for r in an.read_csv(sheet)[0]]
+        def fill(name, labs):
+            p = Path(d) / name
+            (Path(d) / (name + ".txt")).write_text("uid,label,notes\n" + "\n".join(f"{u},{l}," for u, l in zip(uids, labs)) + "\n", encoding="utf-8")
+            an.fill_sheet(sheet, Path(d) / (name + ".txt"), p, name)
+            return p
+        a = fill("a.csv", ["outdated", "new", "same"])
+        b = fill("b.csv", ["outdated", "new", "conflict"])
+        r = an.compare_sheets([a], [b])
+        assert r["n"] == 3 and r["po"] == pytest.approx(2 / 3) and len(r["disagreements"]) == 1
+        assert r["disagreements"][0][1:3] == ("same", "conflict")
+        # a sheet built from another queue (different triples, same uids) must be refused
+        rows, fields = an.read_csv(a)
+        rows[0]["value"] = "999"
+        other = Path(d) / "o.csv"
+        with open(other, "w", newline="", encoding="utf-8-sig") as f:
+            w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(rows)
+        with pytest.raises(ValueError):
+            an.compare_sheets([a], [other])
