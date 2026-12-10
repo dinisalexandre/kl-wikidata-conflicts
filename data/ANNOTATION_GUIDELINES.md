@@ -47,3 +47,5 @@ Rule of thumb: **conflict = same moment, different values. Different moments = o
   `python src\eval\kappa.py data\annotations\ann_dinis.csv data\annotations\ann_elizabeth.csv`
 - Report `po`, `pe` and kappa in the paper. **Keep the first-pass labels for kappa.** Only afterwards discuss the disagreements, fix these guidelines if they were unclear, and write the final (adjudicated) gold labels in a separate column `label_gold`.
 - Note: if almost all triples have the same label, kappa is misleading (see PL1, Exercise 2e); report `po` as well.
+
+- v4: If the sentence states the year or edition but text_date is empty, the sentence counts as the date. For rectors the page access date counts as the date. Information that is only on another page is not used (label to_check).
