@@ -13,3 +13,4 @@
 > **Note:** The 17 earlier unverified runs (moved to `data/extractions_unverified/`) did not record `model` or `modelVersion` and are excluded from all results.
 
 - **2026-12-09 check:** 4 runs (1 extraction + 3 B1 batches), distinct `modelVersion`: `gemini-3.6-flash`, unchanged: yes.
+- **2026-12-10 check:** 60/60 extraction runs already complete (including `Q707272_president_evidence` from `2026-12-09T14:12:50.838409+00:00`), distinct `modelVersion`: `gemini-3.6-flash`, unchanged: yes (0 new API calls sent).
