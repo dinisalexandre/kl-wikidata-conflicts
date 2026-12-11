@@ -51,3 +51,4 @@ T049,outdated,0.9500,"The page specifies the 2027 QS ranking, updating the knowl
 T050,conflict,0.9000,The extracted value differs from the knowledge graph value for the exact same reference date.
 T051,conflict,0.9000,The extracted value differs from the knowledge graph value for the exact same reference date.
 T052,same,1.0000,The extracted rector and start date match the current knowledge graph entry.
+T053,same,1.0000,The extracted rector matches the current Knowledge Graph value.
