@@ -1,0 +1,6 @@
+﻿uid,label,notes
+U023,same,Same person Anja Steinbeck
+U024,same,Same person Claudia Becker
+U025,new,KG has no rector value
+U026,same,Same person and same start date
+U027,same,Same person and same start date

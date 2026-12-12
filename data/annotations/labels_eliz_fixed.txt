@@ -1,0 +1,23 @@
+﻿uid,label,notes
+U001, same,
+U002,same,
+U003,outdated, "32,178 students in winter semester 2025/26" so yearin sheet.csv is wrong
+U004,same,
+U005,to_check, i found no such information of the page
+U006,to_check, no year in the sheet
+U007,to_check, page gives 404
+U008,same,
+U009,same,
+U010,to_check, sheet did not have a year
+U011,same,
+U012,same,
+U013,to_check, link brings you to 404 and couldn't find the data
+U014,to_check, link to 404 and couln't find the data
+U015,same,
+U016,to_check, link to 404 and couldn't find the data
+U017,to_check, link to 404 and couldn't find the data
+U018,to_check, link to 404 and couldn't find the data
+U019,same,
+U020,same,
+U021,same,
+U022,same,

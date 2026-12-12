@@ -1,0 +1,23 @@
+﻿uid,label,notes
+U001,same,
+U002,to_check,no QS edition; 86 = world rank
+U003,to_check,no year; KG error (1107)
+U004,outdated,
+U005,outdated,
+U006,new,
+U007,new,
+U008,outdated,KG undated; KG error
+U009,outdated,approximate
+U010,to_check,date only on another page
+U011,outdated,
+U012,outdated,
+U013,outdated,
+U014,conflict,
+U015,new,
+U016,outdated,
+U017,same,
+U018,outdated,approximate
+U019,outdated,
+U020,outdated,
+U021,outdated,
+U022,same,approximate

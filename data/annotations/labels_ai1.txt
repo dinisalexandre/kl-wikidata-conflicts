@@ -1,0 +1,23 @@
+﻿uid,label,notes
+U001,same,Same person; only spelling of ÃŸ differs
+U002,to_check,No QS edition or year stated in sentence
+U003,to_check,No year stated for student count
+U004,outdated,Page Dec 2025 vs KG 2021; values differ
+U005,outdated,QS 2027 edition vs KG 2026 edition
+U006,new,KG has no rector value
+U007,new,KG has no rector value
+U008,to_check,Sentence says Pauli is being succeeded; current head unclear
+U009,outdated,About 25000 in 2025/26 vs 27149 in 2021
+U010,to_check,Different rector; no dates and no evidence sentence
+U011,outdated,WS 2025/26 vs KG 2021; values differ
+U012,outdated,WS 2026/27 vs KG 2021; values differ
+U013,outdated,WS 2025/26 vs KG 2021; difference over 2%
+U014,conflict,Same 2026 edition; rank 61 vs 54
+U015,new,KG has no rector value
+U016,outdated,text_date 2027 vs KG 2015; no evidence sentence
+U017,same,Same person Udo Hebel since 2013
+U018,outdated,WS 2025/2026 vs KG 2018; values differ
+U019,outdated,WS 2025 vs KG 2017; values differ
+U020,outdated,QS 2027 edition vs KG 2026 edition
+U021,outdated,Dec 2025 vs KG 2017; values differ
+U022,same,Same date; 16300 vs 16250 within 2%
